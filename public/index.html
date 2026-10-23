@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Paper Navigator</title>
+<meta name="description" content="Browse topical past paper questions and mark schemes.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn only-mobile" id="filterToggle" aria-label="Open filters">☰</button>
+  <a class="brand" href="#/"><span class="logo">∑</span><span>Past Paper Navigator</span></a>
+  <label class="search"><span class="sr">Search</span>
+    <input id="search" type="search" placeholder="Search  e.g. s24 qp22, 2023, polynomial…  ( / )" autocomplete="off">
+  </label>
+  <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+</header>
+<div class="layout">
+  <aside class="filters" id="filters" aria-label="Filters"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

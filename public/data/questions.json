@@ -1,0 +1,3798 @@
+{
+ "subjects": {
+  "9709": {
+   "name": "Mathematics"
+  }
+ },
+ "topics": {
+  "algebra": {
+   "name": "Algebra"
+  }
+ },
+ "questions": {
+  "9709-m21-qp22-q1": {
+   "id": "9709-m21-qp22-q1",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2021,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 1,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m21-qp22-q1-q-1-0.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m21-qp22-q1-ms-67-72.jpg"
+    ]
+   }
+  },
+  "9709-m21-qp22-q6": {
+   "id": "9709-m21-qp22-q6",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2021,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 6,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m21-qp22-q6-q-2-1.jpg",
+     "img/9709/9709-m21-qp22-q6-q-3-2.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m21-qp22-q6-ms-67-73.jpg",
+     "img/9709/9709-m21-qp22-q6-ms-67-74.jpg"
+    ]
+   }
+  },
+  "9709-m21-qp32-q2": {
+   "id": "9709-m21-qp32-q2",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2021,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m21-qp32-q2-q-1-0.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m21-qp32-q2-ms-53-68.jpg"
+    ]
+   }
+  },
+  "9709-m21-qp32-q6": {
+   "id": "9709-m21-qp32-q6",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2021,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 6,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m21-qp32-q6-q-2-1.jpg",
+     "img/9709/9709-m21-qp32-q6-q-3-2.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m21-qp32-q6-ms-53-69.jpg"
+    ]
+   }
+  },
+  "9709-m22-qp22-q1": {
+   "id": "9709-m22-qp22-q1",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2022,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m22-qp22-q1-q-20-21.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m22-qp22-q1-ms-73-88.jpg"
+    ]
+   }
+  },
+  "9709-m22-qp22-q6": {
+   "id": "9709-m22-qp22-q6",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2022,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 6,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m22-qp22-q6-q-21-22.jpg",
+     "img/9709/9709-m22-qp22-q6-q-22-23.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m22-qp22-q6-ms-74-89.jpg"
+    ]
+   }
+  },
+  "9709-m22-qp32-q1": {
+   "id": "9709-m22-qp32-q1",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2022,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m22-qp32-q1-q-12-17.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m22-qp32-q1-ms-58-83.jpg"
+    ]
+   }
+  },
+  "9709-m22-qp32-q8": {
+   "id": "9709-m22-qp32-q8",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2022,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 8,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m22-qp32-q8-q-13-18.jpg",
+     "img/9709/9709-m22-qp32-q8-q-14-19.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m22-qp32-q8-ms-59-84.jpg",
+     "img/9709/9709-m22-qp32-q8-ms-59-85.jpg"
+    ]
+   }
+  },
+  "9709-m23-qp22-q3": {
+   "id": "9709-m23-qp22-q3",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2023,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 3,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m23-qp22-q3-q-36-39.jpg",
+     "img/9709/9709-m23-qp22-q3-q-37-40.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m23-qp22-q3-ms-80-108.jpg"
+    ]
+   }
+  },
+  "9709-m23-qp22-q4": {
+   "id": "9709-m23-qp22-q4",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2023,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 4,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m23-qp22-q4-q-38-41.jpg",
+     "img/9709/9709-m23-qp22-q4-q-39-42.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m23-qp22-q4-ms-80-109.jpg",
+     "img/9709/9709-m23-qp22-q4-ms-80-110.jpg"
+    ]
+   }
+  },
+  "9709-m23-qp32-q11": {
+   "id": "9709-m23-qp32-q11",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2023,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 11,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m23-qp32-q11-q-30-39.jpg",
+     "img/9709/9709-m23-qp32-q11-q-31-40.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m23-qp32-q11-ms-67-104.jpg"
+    ]
+   }
+  },
+  "9709-m23-qp32-q3": {
+   "id": "9709-m23-qp32-q3",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2023,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 3,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m23-qp32-q3-q-29-38.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m23-qp32-q3-ms-66-102.jpg",
+     "img/9709/9709-m23-qp32-q3-ms-66-103.jpg"
+    ]
+   }
+  },
+  "9709-m24-qp22-q2": {
+   "id": "9709-m24-qp22-q2",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2024,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m24-qp22-q2-q-53-56.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m24-qp22-q2-ms-89-121.jpg"
+    ]
+   }
+  },
+  "9709-m24-qp22-q3": {
+   "id": "9709-m24-qp22-q3",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2024,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 3,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m24-qp22-q3-q-54-57.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m24-qp22-q3-ms-90-122.jpg"
+    ]
+   }
+  },
+  "9709-m24-qp32-q1": {
+   "id": "9709-m24-qp32-q1",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m24-qp32-q1-q-45-53.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m24-qp32-q1-ms-80-127.jpg"
+    ]
+   }
+  },
+  "9709-m24-qp32-q10": {
+   "id": "9709-m24-qp32-q10",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 10,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m24-qp32-q10-q-47-55.jpg",
+     "img/9709/9709-m24-qp32-q10-q-48-56.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m24-qp32-q10-ms-81-129.jpg",
+     "img/9709/9709-m24-qp32-q10-ms-81-130.jpg"
+    ]
+   }
+  },
+  "9709-m24-qp32-q2": {
+   "id": "9709-m24-qp32-q2",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m24-qp32-q2-q-46-54.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m24-qp32-q2-ms-81-128.jpg"
+    ]
+   }
+  },
+  "9709-m25-qp22-q6": {
+   "id": "9709-m25-qp22-q6",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2025,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 6,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m25-qp22-q6-q-38-38.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m25-qp22-q6-ms-84-104.jpg"
+    ]
+   }
+  },
+  "9709-m25-qp32-q10": {
+   "id": "9709-m25-qp32-q10",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 10,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m25-qp32-q10-q-31-34.jpg",
+     "img/9709/9709-m25-qp32-q10-q-32-35.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m25-qp32-q10-ms-73-107.jpg",
+     "img/9709/9709-m25-qp32-q10-ms-73-108.jpg"
+    ]
+   }
+  },
+  "9709-m25-qp32-q9": {
+   "id": "9709-m25-qp32-q9",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 9,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m25-qp32-q9-q-29-32.jpg",
+     "img/9709/9709-m25-qp32-q9-q-30-33.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m25-qp32-q9-ms-72-105.jpg",
+     "img/9709/9709-m25-qp32-q9-ms-72-106.jpg"
+    ]
+   }
+  },
+  "9709-m26-qp22-q2": {
+   "id": "9709-m26-qp22-q2",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2026,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m26-qp22-q2-q-13-12.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m26-qp22-q2-ms-75-82.jpg"
+    ]
+   }
+  },
+  "9709-m26-qp22-q5": {
+   "id": "9709-m26-qp22-q5",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2026,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m26-qp22-q5-q-14-13.jpg",
+     "img/9709/9709-m26-qp22-q5-q-15-14.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m26-qp22-q5-ms-75-83.jpg"
+    ]
+   }
+  },
+  "9709-m26-qp32-q4": {
+   "id": "9709-m26-qp32-q4",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2026,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 4,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m26-qp32-q4-q-10-10.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m26-qp32-q4-ms-61-76.jpg"
+    ]
+   }
+  },
+  "9709-m26-qp32-q6": {
+   "id": "9709-m26-qp32-q6",
+   "subject": "9709",
+   "session": "Feb/March",
+   "year": 2026,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 6,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-m26-qp32-q6-q-11-11.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-m26-qp32-q6-ms-61-77.jpg",
+     "img/9709/9709-m26-qp32-q6-ms-62-78.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp21-q1": {
+   "id": "9709-s21-qp21-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp21-q1-q-3-3.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp21-q1-ms-68-75.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp21-q7": {
+   "id": "9709-s21-qp21-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 7,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp21-q7-q-4-4.jpg",
+     "img/9709/9709-s21-qp21-q7-q-5-5.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp21-q7-ms-68-76.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp22-q2": {
+   "id": "9709-s21-qp22-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp22-q2-q-5-6.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp22-q2-ms-69-77.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp22-q5": {
+   "id": "9709-s21-qp22-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp22-q5-q-6-7.jpg",
+     "img/9709/9709-s21-qp22-q5-q-7-8.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp22-q5-ms-69-78.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp23-q2": {
+   "id": "9709-s21-qp23-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp23-q2-q-7-9.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp23-q2-ms-70-79.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp23-q5": {
+   "id": "9709-s21-qp23-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp23-q5-q-9-10.jpg",
+     "img/9709/9709-s21-qp23-q5-q-10-11.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp23-q5-ms-70-80.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp31-q1": {
+   "id": "9709-s21-qp31-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp31-q1-q-3-3.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp31-q1-ms-53-70.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp31-q10": {
+   "id": "9709-s21-qp31-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp31-q10-q-3-4.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp31-q10-ms-54-71.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp32-q1": {
+   "id": "9709-s21-qp32-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp32-q1-q-4-5.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp32-q1-ms-54-72.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp32-q9": {
+   "id": "9709-s21-qp32-q9",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 9,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp32-q9-q-5-6.jpg",
+     "img/9709/9709-s21-qp32-q9-q-6-7.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp32-q9-ms-55-73.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp33-q1": {
+   "id": "9709-s21-qp33-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp33-q1-q-6-8.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp33-q1-ms-55-74.jpg"
+    ]
+   }
+  },
+  "9709-s21-qp33-q4": {
+   "id": "9709-s21-qp33-q4",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2021,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 4,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s21-qp33-q4-q-7-9.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s21-qp33-q4-ms-55-75.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp21-q5": {
+   "id": "9709-s22-qp21-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp21-q5-q-23-24.jpg",
+     "img/9709/9709-s22-qp21-q5-q-24-25.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp21-q5-ms-74-90.jpg",
+     "img/9709/9709-s22-qp21-q5-ms-74-91.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp21-q7": {
+   "id": "9709-s22-qp21-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 7,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp21-q7-q-25-26.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp21-q7-ms-75-92.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp22-q2": {
+   "id": "9709-s22-qp22-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp22-q2-q-26-27.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp22-q2-ms-75-93.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp22-q5": {
+   "id": "9709-s22-qp22-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp22-q5-q-27-28.jpg",
+     "img/9709/9709-s22-qp22-q5-q-28-29.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp22-q5-ms-75-94.jpg",
+     "img/9709/9709-s22-qp22-q5-ms-76-95.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp23-q2": {
+   "id": "9709-s22-qp23-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp23-q2-q-28-30.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp23-q2-ms-76-96.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp23-q5": {
+   "id": "9709-s22-qp23-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp23-q5-q-30-31.jpg",
+     "img/9709/9709-s22-qp23-q5-q-31-32.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp23-q5-ms-76-97.jpg",
+     "img/9709/9709-s22-qp23-q5-ms-76-98.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp31-q2": {
+   "id": "9709-s22-qp31-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp31-q2-q-15-20.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp31-q2-ms-59-86.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp31-q5": {
+   "id": "9709-s22-qp31-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 5,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp31-q5-q-16-21.jpg",
+     "img/9709/9709-s22-qp31-q5-q-17-22.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp31-q5-ms-60-87.jpg",
+     "img/9709/9709-s22-qp31-q5-ms-60-88.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp32-q3": {
+   "id": "9709-s22-qp32-q3",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 3,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp32-q3-q-17-23.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp32-q3-ms-60-89.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp32-q8": {
+   "id": "9709-s22-qp32-q8",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 8,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp32-q8-q-18-24.jpg",
+     "img/9709/9709-s22-qp32-q8-q-19-25.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp32-q8-ms-61-90.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp33-q1": {
+   "id": "9709-s22-qp33-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp33-q1-q-19-26.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp33-q1-ms-61-91.jpg"
+    ]
+   }
+  },
+  "9709-s22-qp33-q7": {
+   "id": "9709-s22-qp33-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2022,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 7,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s22-qp33-q7-q-20-27.jpg",
+     "img/9709/9709-s22-qp33-q7-q-21-28.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s22-qp33-q7-ms-62-92.jpg",
+     "img/9709/9709-s22-qp33-q7-ms-62-93.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp21-q4": {
+   "id": "9709-s23-qp21-q4",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 4,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp21-q4-q-66-68.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp21-q4-ms-93-133.jpg",
+     "img/9709/9709-s23-qp21-q4-ms-93-134.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp22-q7": {
+   "id": "9709-s23-qp22-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 7,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp22-q7-q-67-69.jpg",
+     "img/9709/9709-s23-qp22-q7-q-68-70.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp22-q7-ms-94-135.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp23-q7": {
+   "id": "9709-s23-qp23-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 7,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp23-q7-q-69-71.jpg",
+     "img/9709/9709-s23-qp23-q7-q-70-72.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp23-q7-ms-94-136.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp31-q10": {
+   "id": "9709-s23-qp31-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 12,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp31-q10-q-35-45.jpg",
+     "img/9709/9709-s23-qp31-q10-q-36-46.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp31-q10-ms-69-109.jpg",
+     "img/9709/9709-s23-qp31-q10-ms-69-110.jpg",
+     "img/9709/9709-s23-qp31-q10-ms-69-111.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp31-q2": {
+   "id": "9709-s23-qp31-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp31-q2-q-55-64.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp31-q2-ms-86-142.jpg",
+     "img/9709/9709-s23-qp31-q2-ms-86-143.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp31-q3": {
+   "id": "9709-s23-qp31-q3",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 3,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp31-q3-q-55-65.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp31-q3-ms-86-144.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp31-q8": {
+   "id": "9709-s23-qp31-q8",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 8,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp31-q8-q-33-43.jpg",
+     "img/9709/9709-s23-qp31-q8-q-34-44.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp31-q8-ms-68-108.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp32-q1": {
+   "id": "9709-s23-qp32-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp32-q1-q-36-47.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp32-q1-ms-70-112.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp32-q9": {
+   "id": "9709-s23-qp32-q9",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 9,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp32-q9-q-37-48.jpg",
+     "img/9709/9709-s23-qp32-q9-q-38-49.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp32-q9-ms-70-113.jpg",
+     "img/9709/9709-s23-qp32-q9-ms-71-114.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp33-q10": {
+   "id": "9709-s23-qp33-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 10,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp33-q10-q-39-51.jpg",
+     "img/9709/9709-s23-qp33-q10-q-40-52.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp33-q10-ms-72-116.jpg",
+     "img/9709/9709-s23-qp33-q10-ms-72-117.jpg",
+     "img/9709/9709-s23-qp33-q10-ms-72-118.jpg",
+     "img/9709/9709-s23-qp33-q10-ms-73-119.jpg"
+    ]
+   }
+  },
+  "9709-s23-qp33-q2": {
+   "id": "9709-s23-qp33-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2023,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 2,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s23-qp33-q2-q-38-50.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s23-qp33-q2-ms-71-115.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp21-q3": {
+   "id": "9709-s24-qp21-q3",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 3,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp21-q3-q-46-47.jpg",
+     "img/9709/9709-s24-qp21-q3-q-47-48.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp21-q3-ms-86-112.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp21-q7": {
+   "id": "9709-s24-qp21-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 7,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp21-q7-q-48-49.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp21-q7-ms-87-113.jpg",
+     "img/9709/9709-s24-qp21-q7-ms-87-114.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp22-q1": {
+   "id": "9709-s24-qp22-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp22-q1-q-49-50.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp22-q1-ms-87-115.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp22-q5": {
+   "id": "9709-s24-qp22-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp22-q5-q-50-51.jpg",
+     "img/9709/9709-s24-qp22-q5-q-51-52.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp22-q5-ms-88-116.jpg",
+     "img/9709/9709-s24-qp22-q5-ms-88-117.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp23-q1": {
+   "id": "9709-s24-qp23-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp23-q1-q-51-53.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp23-q1-ms-88-118.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp23-q5": {
+   "id": "9709-s24-qp23-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 5,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp23-q5-q-52-54.jpg",
+     "img/9709/9709-s24-qp23-q5-q-53-55.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp23-q5-ms-89-119.jpg",
+     "img/9709/9709-s24-qp23-q5-ms-89-120.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp31-q1": {
+   "id": "9709-s24-qp31-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp31-q1-q-40-46.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp31-q1-ms-77-118.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp31-q11": {
+   "id": "9709-s24-qp31-q11",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 11,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp31-q11-q-41-47.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp31-q11-ms-78-119.jpg",
+     "img/9709/9709-s24-qp31-q11-ms-78-120.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp32-q1": {
+   "id": "9709-s24-qp32-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp32-q1-q-42-48.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp32-q1-ms-78-121.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp32-q2": {
+   "id": "9709-s24-qp32-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp32-q2-q-42-49.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp32-q2-ms-79-122.jpg",
+     "img/9709/9709-s24-qp32-q2-ms-79-123.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp33-q5": {
+   "id": "9709-s24-qp33-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 5,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp33-q5-q-43-50.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp33-q5-ms-79-124.jpg"
+    ]
+   }
+  },
+  "9709-s24-qp33-q7": {
+   "id": "9709-s24-qp33-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2024,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 7,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s24-qp33-q7-q-44-51.jpg",
+     "img/9709/9709-s24-qp33-q7-q-45-52.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s24-qp33-q7-ms-80-125.jpg",
+     "img/9709/9709-s24-qp33-q7-ms-80-126.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp21-q2": {
+   "id": "9709-s25-qp21-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 2,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp21-q2-q-26-26.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp21-q2-ms-80-95.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp21-q5": {
+   "id": "9709-s25-qp21-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp21-q5-q-27-27.jpg",
+     "img/9709/9709-s25-qp21-q5-q-28-28.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp21-q5-ms-80-96.jpg",
+     "img/9709/9709-s25-qp21-q5-ms-80-97.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp22-q2": {
+   "id": "9709-s25-qp22-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp22-q2-q-29-29.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp22-q2-ms-81-98.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp22-q5": {
+   "id": "9709-s25-qp22-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp22-q5-q-30-30.jpg",
+     "img/9709/9709-s25-qp22-q5-q-31-31.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp22-q5-ms-81-99.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp23-q2": {
+   "id": "9709-s25-qp23-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp23-q2-q-32-32.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp23-q2-ms-82-100.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp23-q5": {
+   "id": "9709-s25-qp23-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp23-q5-q-33-33.jpg",
+     "img/9709/9709-s25-qp23-q5-q-34-34.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp23-q5-ms-82-101.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp25-q2": {
+   "id": "9709-s25-qp25-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 25,
+   "component": 2,
+   "variant": 5,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp25-q2-q-35-35.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp25-q2-ms-83-102.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp25-q5": {
+   "id": "9709-s25-qp25-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 25,
+   "component": 2,
+   "variant": 5,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp25-q5-q-36-36.jpg",
+     "img/9709/9709-s25-qp25-q5-q-37-37.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp25-q5-ms-83-103.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp31-q1": {
+   "id": "9709-s25-qp31-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp31-q1-q-20-22.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp31-q1-ms-68-93.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp31-q10": {
+   "id": "9709-s25-qp31-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp31-q10-q-21-24.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp31-q10-ms-68-95.jpg",
+     "img/9709/9709-s25-qp31-q10-ms-69-96.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp31-q5": {
+   "id": "9709-s25-qp31-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 5,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp31-q5-q-20-23.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp31-q5-ms-68-94.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp32-q10": {
+   "id": "9709-s25-qp32-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 10,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp32-q10-q-23-26.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp32-q10-ms-69-98.jpg",
+     "img/9709/9709-s25-qp32-q10-ms-70-99.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp32-q2": {
+   "id": "9709-s25-qp32-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp32-q2-q-22-25.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp32-q2-ms-69-97.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp33-q1": {
+   "id": "9709-s25-qp33-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp33-q1-q-24-27.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp33-q1-ms-70-100.jpg",
+     "img/9709/9709-s25-qp33-q1-ms-70-101.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp33-q7": {
+   "id": "9709-s25-qp33-q7",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 7,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp33-q7-q-25-28.jpg",
+     "img/9709/9709-s25-qp33-q7-q-26-29.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp33-q7-ms-71-102.jpg"
+    ]
+   }
+  },
+  "9709-s25-qp35-q9": {
+   "id": "9709-s25-qp35-q9",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2025,
+   "paper": 35,
+   "component": 3,
+   "variant": 5,
+   "question": 9,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s25-qp35-q9-q-27-30.jpg",
+     "img/9709/9709-s25-qp35-q9-q-28-31.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s25-qp35-q9-ms-71-103.jpg",
+     "img/9709/9709-s25-qp35-q9-ms-72-104.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp21-q2": {
+   "id": "9709-s26-qp21-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 2,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp21-q2-q-1-0.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp21-q2-ms-71-73.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp21-q5": {
+   "id": "9709-s26-qp21-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 5,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp21-q5-q-2-1.jpg",
+     "img/9709/9709-s26-qp21-q5-q-3-2.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp21-q5-ms-71-74.jpg",
+     "img/9709/9709-s26-qp21-q5-ms-72-75.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp22-q5": {
+   "id": "9709-s26-qp22-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp22-q5-q-4-3.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp22-q5-ms-72-76.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp22-q6": {
+   "id": "9709-s26-qp22-q6",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 6,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp22-q6-q-5-4.jpg",
+     "img/9709/9709-s26-qp22-q6-q-6-5.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp22-q6-ms-73-77.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp23-q5": {
+   "id": "9709-s26-qp23-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp23-q5-q-7-6.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp23-q5-ms-73-78.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp23-q6": {
+   "id": "9709-s26-qp23-q6",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 6,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp23-q6-q-8-7.jpg",
+     "img/9709/9709-s26-qp23-q6-q-9-8.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp23-q6-ms-74-79.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp25-q5": {
+   "id": "9709-s26-qp25-q5",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 25,
+   "component": 2,
+   "variant": 5,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp25-q5-q-10-9.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp25-q5-ms-74-80.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp25-q6": {
+   "id": "9709-s26-qp25-q6",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 25,
+   "component": 2,
+   "variant": 5,
+   "question": 6,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp25-q6-q-11-10.jpg",
+     "img/9709/9709-s26-qp25-q6-q-12-11.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp25-q6-ms-75-81.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp31-q1": {
+   "id": "9709-s26-qp31-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp31-q1-q-1-0.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp31-q1-ms-56-66.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp31-q10": {
+   "id": "9709-s26-qp31-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp31-q10-q-2-1.jpg",
+     "img/9709/9709-s26-qp31-q10-q-3-2.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp31-q10-ms-56-67.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp32-q1": {
+   "id": "9709-s26-qp32-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp32-q1-q-4-3.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp32-q1-ms-57-68.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp32-q10": {
+   "id": "9709-s26-qp32-q10",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 10,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp32-q10-q-4-4.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp32-q10-ms-57-69.jpg",
+     "img/9709/9709-s26-qp32-q10-ms-58-70.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp33-q2": {
+   "id": "9709-s26-qp33-q2",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp33-q2-q-5-5.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp33-q2-ms-58-71.jpg",
+     "img/9709/9709-s26-qp33-q2-ms-59-72.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp33-q9": {
+   "id": "9709-s26-qp33-q9",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 9,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp33-q9-q-6-6.jpg",
+     "img/9709/9709-s26-qp33-q9-q-7-7.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp33-q9-ms-59-73.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp35-q1": {
+   "id": "9709-s26-qp35-q1",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 35,
+   "component": 3,
+   "variant": 5,
+   "question": 1,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp35-q1-q-8-8.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp35-q1-ms-60-74.jpg"
+    ]
+   }
+  },
+  "9709-s26-qp35-q4": {
+   "id": "9709-s26-qp35-q4",
+   "subject": "9709",
+   "session": "May/June",
+   "year": 2026,
+   "paper": 35,
+   "component": 3,
+   "variant": 5,
+   "question": 4,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-s26-qp35-q4-q-9-9.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-s26-qp35-q4-ms-60-75.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp21-q2": {
+   "id": "9709-w21-qp21-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 2,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp21-q2-q-11-12.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp21-q2-ms-71-81.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp21-q6": {
+   "id": "9709-w21-qp21-q6",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 6,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp21-q6-q-12-13.jpg",
+     "img/9709/9709-w21-qp21-q6-q-13-14.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp21-q6-ms-71-82.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp22-q1": {
+   "id": "9709-w21-qp22-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 1,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp22-q1-q-14-15.jpg",
+     "img/9709/9709-w21-qp22-q1-q-15-16.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp22-q1-ms-71-83.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp22-q2": {
+   "id": "9709-w21-qp22-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp22-q2-q-16-17.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp22-q2-ms-72-84.jpg",
+     "img/9709/9709-w21-qp22-q2-ms-72-85.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp23-q2": {
+   "id": "9709-w21-qp23-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 2,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp23-q2-q-17-18.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp23-q2-ms-72-86.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp23-q6": {
+   "id": "9709-w21-qp23-q6",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 6,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp23-q6-q-18-19.jpg",
+     "img/9709/9709-w21-qp23-q6-q-19-20.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp23-q6-ms-73-87.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp31-q10": {
+   "id": "9709-w21-qp31-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 12,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp31-q10-q-9-11.jpg",
+     "img/9709/9709-w21-qp31-q10-q-10-12.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp31-q10-ms-56-77.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp31-q6": {
+   "id": "9709-w21-qp31-q6",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 6,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp31-q6-q-8-10.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp31-q6-ms-56-76.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp32-q2": {
+   "id": "9709-w21-qp32-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp32-q2-q-11-13.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp32-q2-ms-57-78.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp32-q4": {
+   "id": "9709-w21-qp32-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 4,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp32-q4-q-11-14.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp32-q4-ms-57-79.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp33-q1": {
+   "id": "9709-w21-qp33-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp33-q1-q-11-15.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp33-q1-ms-57-80.jpg"
+    ]
+   }
+  },
+  "9709-w21-qp33-q2": {
+   "id": "9709-w21-qp33-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2021,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w21-qp33-q2-q-12-16.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w21-qp33-q2-ms-58-81.jpg",
+     "img/9709/9709-w21-qp33-q2-ms-58-82.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp21-q1": {
+   "id": "9709-w22-qp21-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp21-q1-q-31-33.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp21-q1-ms-77-99.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp21-q6": {
+   "id": "9709-w22-qp21-q6",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 6,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp21-q6-q-32-34.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp21-q6-ms-77-100.jpg",
+     "img/9709/9709-w22-qp21-q6-ms-77-101.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp22-q2": {
+   "id": "9709-w22-qp22-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp22-q2-q-33-35.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp22-q2-ms-78-102.jpg",
+     "img/9709/9709-w22-qp22-q2-ms-78-103.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp22-q4": {
+   "id": "9709-w22-qp22-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 4,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp22-q4-q-33-36.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp22-q4-ms-78-104.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp23-q1": {
+   "id": "9709-w22-qp23-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp23-q1-q-34-37.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp23-q1-ms-79-105.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp23-q6": {
+   "id": "9709-w22-qp23-q6",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 6,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp23-q6-q-35-38.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp23-q6-ms-79-106.jpg",
+     "img/9709/9709-w22-qp23-q6-ms-79-107.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp31-q1": {
+   "id": "9709-w22-qp31-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp31-q1-q-21-29.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp31-q1-ms-62-94.jpg",
+     "img/9709/9709-w22-qp31-q1-ms-63-95.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp31-q10": {
+   "id": "9709-w22-qp31-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp31-q10-q-23-30.jpg",
+     "img/9709/9709-w22-qp31-q10-q-24-31.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp31-q10-ms-63-96.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp32-q10": {
+   "id": "9709-w22-qp32-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 10,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp32-q10-q-26-33.jpg",
+     "img/9709/9709-w22-qp32-q10-q-27-34.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp32-q10-ms-64-99.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp32-q2": {
+   "id": "9709-w22-qp32-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 2,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp32-q2-q-24-32.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp32-q2-ms-64-97.jpg",
+     "img/9709/9709-w22-qp32-q2-ms-64-98.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp33-q11": {
+   "id": "9709-w22-qp33-q11",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 11,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp33-q11-q-28-36.jpg",
+     "img/9709/9709-w22-qp33-q11-q-29-37.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp33-q11-ms-65-101.jpg"
+    ]
+   }
+  },
+  "9709-w22-qp33-q2": {
+   "id": "9709-w22-qp33-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2022,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 2,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w22-qp33-q2-q-27-35.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w22-qp33-q2-ms-65-100.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp21-q4": {
+   "id": "9709-w23-qp21-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 4,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp21-q4-q-56-58.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp21-q4-ms-90-123.jpg",
+     "img/9709/9709-w23-qp21-q4-ms-90-124.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp21-q5": {
+   "id": "9709-w23-qp21-q5",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp21-q5-q-57-59.jpg",
+     "img/9709/9709-w23-qp21-q5-q-58-60.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp21-q5-ms-91-125.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp22-q1": {
+   "id": "9709-w23-qp22-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 1,
+   "marks": 2,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp22-q1-q-58-61.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp22-q1-ms-91-126.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp22-q4": {
+   "id": "9709-w23-qp22-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 4,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp22-q4-q-59-62.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp22-q4-ms-91-127.jpg",
+     "img/9709/9709-w23-qp22-q4-ms-91-128.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp22-q5": {
+   "id": "9709-w23-qp22-q5",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp22-q5-q-61-63.jpg",
+     "img/9709/9709-w23-qp22-q5-q-62-64.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp22-q5-ms-92-129.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp23-q4": {
+   "id": "9709-w23-qp23-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 4,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp23-q4-q-63-65.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp23-q4-ms-92-130.jpg",
+     "img/9709/9709-w23-qp23-q4-ms-92-131.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp23-q5": {
+   "id": "9709-w23-qp23-q5",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 5,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp23-q5-q-64-66.jpg",
+     "img/9709/9709-w23-qp23-q5-q-65-67.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp23-q5-ms-93-132.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp31-q10": {
+   "id": "9709-w23-qp31-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp31-q10-q-49-57.jpg",
+     "img/9709/9709-w23-qp31-q10-q-50-58.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp31-q10-ms-82-131.jpg",
+     "img/9709/9709-w23-qp31-q10-ms-82-132.jpg",
+     "img/9709/9709-w23-qp31-q10-ms-82-133.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp32-q1": {
+   "id": "9709-w23-qp32-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp32-q1-q-51-59.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp32-q1-ms-83-134.jpg",
+     "img/9709/9709-w23-qp32-q1-ms-83-135.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp32-q3": {
+   "id": "9709-w23-qp32-q3",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 3,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp32-q3-q-51-60.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp32-q3-ms-84-136.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp33-q3": {
+   "id": "9709-w23-qp33-q3",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 3,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp33-q3-q-52-61.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp33-q3-ms-84-137.jpg",
+     "img/9709/9709-w23-qp33-q3-ms-84-138.jpg"
+    ]
+   }
+  },
+  "9709-w23-qp33-q9": {
+   "id": "9709-w23-qp33-q9",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2023,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 9,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w23-qp33-q9-q-53-62.jpg",
+     "img/9709/9709-w23-qp33-q9-q-54-63.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w23-qp33-q9-ms-85-139.jpg",
+     "img/9709/9709-w23-qp33-q9-ms-85-140.jpg",
+     "img/9709/9709-w23-qp33-q9-ms-85-141.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp21-q2": {
+   "id": "9709-w24-qp21-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp21-q2-q-38-39.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp21-q2-ms-84-105.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp21-q4": {
+   "id": "9709-w24-qp21-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 4,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp21-q4-q-39-40.jpg",
+     "img/9709/9709-w24-qp21-q4-q-40-41.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp21-q4-ms-84-106.jpg",
+     "img/9709/9709-w24-qp21-q4-ms-85-107.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp22-q5": {
+   "id": "9709-w24-qp22-q5",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 5,
+   "marks": 10,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp22-q5-q-41-42.jpg",
+     "img/9709/9709-w24-qp22-q5-q-42-43.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp22-q5-ms-85-108.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp23-q2": {
+   "id": "9709-w24-qp23-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 2,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp23-q2-q-43-44.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp23-q2-ms-85-109.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp23-q4": {
+   "id": "9709-w24-qp23-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 4,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp23-q4-q-44-45.jpg",
+     "img/9709/9709-w24-qp23-q4-q-45-46.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp23-q4-ms-86-110.jpg",
+     "img/9709/9709-w24-qp23-q4-ms-86-111.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp31-q1": {
+   "id": "9709-w24-qp31-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 1,
+   "marks": 5,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp31-q1-q-32-36.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp31-q1-ms-73-109.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp31-q7": {
+   "id": "9709-w24-qp31-q7",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 7,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp31-q7-q-33-37.jpg",
+     "img/9709/9709-w24-qp31-q7-q-34-38.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp31-q7-ms-74-110.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp32-q1": {
+   "id": "9709-w24-qp32-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp32-q1-q-34-39.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp32-q1-ms-74-111.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp32-q10": {
+   "id": "9709-w24-qp32-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 10,
+   "marks": 13,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp32-q10-q-35-40.jpg",
+     "img/9709/9709-w24-qp32-q10-q-36-41.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp32-q10-ms-75-112.jpg",
+     "img/9709/9709-w24-qp32-q10-ms-75-113.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp33-q8": {
+   "id": "9709-w24-qp33-q8",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 8,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp33-q8-q-37-42.jpg",
+     "img/9709/9709-w24-qp33-q8-q-38-43.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp33-q8-ms-76-114.jpg",
+     "img/9709/9709-w24-qp33-q8-ms-76-115.jpg"
+    ]
+   }
+  },
+  "9709-w24-qp33-q9": {
+   "id": "9709-w24-qp33-q9",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2024,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 9,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w24-qp33-q9-q-39-44.jpg",
+     "img/9709/9709-w24-qp33-q9-q-40-45.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w24-qp33-q9-ms-77-116.jpg",
+     "img/9709/9709-w24-qp33-q9-ms-77-117.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp21-q3": {
+   "id": "9709-w25-qp21-q3",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 3,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp21-q3-q-15-15.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp21-q3-ms-76-84.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp21-q7": {
+   "id": "9709-w25-qp21-q7",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 21,
+   "component": 2,
+   "variant": 1,
+   "question": 7,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp21-q7-q-16-16.jpg",
+     "img/9709/9709-w25-qp21-q7-q-17-17.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp21-q7-ms-76-85.jpg",
+     "img/9709/9709-w25-qp21-q7-ms-76-86.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp22-q3": {
+   "id": "9709-w25-qp22-q3",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 3,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp22-q3-q-18-18.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp22-q3-ms-77-87.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp22-q4": {
+   "id": "9709-w25-qp22-q4",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 22,
+   "component": 2,
+   "variant": 2,
+   "question": 4,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp22-q4-q-19-19.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp22-q4-ms-77-88.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp23-q3": {
+   "id": "9709-w25-qp23-q3",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 3,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp23-q3-q-20-20.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp23-q3-ms-78-89.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp23-q7": {
+   "id": "9709-w25-qp23-q7",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 23,
+   "component": 2,
+   "variant": 3,
+   "question": 7,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp23-q7-q-21-21.jpg",
+     "img/9709/9709-w25-qp23-q7-q-22-22.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp23-q7-ms-78-90.jpg",
+     "img/9709/9709-w25-qp23-q7-ms-78-91.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp25-q3": {
+   "id": "9709-w25-qp25-q3",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 25,
+   "component": 2,
+   "variant": 5,
+   "question": 3,
+   "marks": 6,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp25-q3-q-23-23.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp25-q3-ms-79-92.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp25-q7": {
+   "id": "9709-w25-qp25-q7",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 25,
+   "component": 2,
+   "variant": 5,
+   "question": 7,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp25-q7-q-24-24.jpg",
+     "img/9709/9709-w25-qp25-q7-q-25-25.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp25-q7-ms-79-93.jpg",
+     "img/9709/9709-w25-qp25-q7-ms-79-94.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp31-q10": {
+   "id": "9709-w25-qp31-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 31,
+   "component": 3,
+   "variant": 1,
+   "question": 10,
+   "marks": 11,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp31-q10-q-12-12.jpg",
+     "img/9709/9709-w25-qp31-q10-q-13-13.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp31-q10-ms-62-79.jpg",
+     "img/9709/9709-w25-qp31-q10-ms-62-80.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp32-q1": {
+   "id": "9709-w25-qp32-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 1,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp32-q1-q-14-14.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp32-q1-ms-63-81.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp32-q5": {
+   "id": "9709-w25-qp32-q5",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 5,
+   "marks": 7,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp32-q5-q-15-15.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp32-q5-ms-63-82.jpg",
+     "img/9709/9709-w25-qp32-q5-ms-63-83.jpg",
+     "img/9709/9709-w25-qp32-q5-ms-64-84.jpg",
+     "img/9709/9709-w25-qp32-q5-ms-64-85.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp32-q9": {
+   "id": "9709-w25-qp32-q9",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 32,
+   "component": 3,
+   "variant": 2,
+   "question": 9,
+   "marks": 9,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp32-q9-q-16-16.jpg",
+     "img/9709/9709-w25-qp32-q9-q-17-17.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp32-q9-ms-65-86.jpg",
+     "img/9709/9709-w25-qp32-q9-ms-65-87.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp33-q1": {
+   "id": "9709-w25-qp33-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp33-q1-q-17-18.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp33-q1-ms-66-88.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp33-q10": {
+   "id": "9709-w25-qp33-q10",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 10,
+   "marks": 8,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp33-q10-q-18-20.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp33-q10-ms-66-90.jpg",
+     "img/9709/9709-w25-qp33-q10-ms-67-91.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp33-q2": {
+   "id": "9709-w25-qp33-q2",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 33,
+   "component": 3,
+   "variant": 3,
+   "question": 2,
+   "marks": 3,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp33-q2-q-17-19.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp33-q2-ms-66-89.jpg"
+    ]
+   }
+  },
+  "9709-w25-qp35-q1": {
+   "id": "9709-w25-qp35-q1",
+   "subject": "9709",
+   "session": "Oct/Nov",
+   "year": 2025,
+   "paper": 35,
+   "component": 3,
+   "variant": 5,
+   "question": 1,
+   "marks": 4,
+   "topics": [
+    "algebra"
+   ],
+   "images": {
+    "q": [
+     "img/9709/9709-w25-qp35-q1-q-19-21.jpg"
+    ],
+    "ms": [
+     "img/9709/9709-w25-qp35-q1-ms-67-92.jpg"
+    ]
+   }
+  }
+ }
+}
