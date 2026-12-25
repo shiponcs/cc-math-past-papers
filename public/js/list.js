@@ -1,10 +1,12 @@
-// List screen rendering: sidebar, toolbar (title, filter pills), grouped question rows, selection and preview.
-import { SESSION_SHORT, code, groupQuestions, label, statusOf, viewCounts } from "./logic.js";
+// List screen rendering: sidebar, toolbar (title, filter pills), filter popover, grouped question rows, selection and preview.
+import { SESSION_ORDER, SESSION_SHORT, code, groupQuestions, label, statusOf, viewCounts } from "./logic.js";
 import { S, topicName } from "./state.js";
 import { icon, esc } from "./ui.js";
 
 const $ = s => document.querySelector(s);
 const uniq = arr => [...new Set(arr)];
+const subjectQuestions = () => (S.F.subject ? S.all.filter(q => q.subject === S.F.subject) : S.all);
+const maxMarks = () => Math.max(...S.all.map(q => q.marks));
 
 // [F.status value, title, icon / viewCounts key]
 const VIEWS = [["", "All questions", "all"], ["todo", "To do", "todo"], ["done", "Done", "done"], ["review", "Review", "review"], ["star", "Starred", "star"]];
@@ -16,7 +18,7 @@ const section = (title, items) => `<div class="sec" role="heading" aria-level="2
 const dot = '<span class="dot" aria-hidden="true"></span>';
 
 export function renderSidebar() {
-  const base = S.F.subject ? S.all.filter(q => q.subject === S.F.subject) : S.all;
+  const base = subjectQuestions();
   const c = viewCounts(base, S.progress);
   const subjects = Object.keys(S.DB.subjects);
   const topics = uniq(base.flatMap(q => q.topics)).sort((a, b) => topicName(a).localeCompare(topicName(b)));
@@ -40,19 +42,55 @@ export function renderToolbar() {
   $("#viewTitle").textContent = VIEWS.find(([v]) => v === S.F.status)[1];
   $("#viewCount").textContent = S.visible.length;
   $("#sort").value = S.F.sort;
-  const maxMarks = Math.max(...S.all.map(q => q.marks));
+  const max = maxMarks();
   const pills = [
     ...S.F.years.map(v => ["years", v, String(v)]),
     ...S.F.sessions.map(v => ["sessions", v, SESSION_SHORT[v]]),
     ...S.F.papers.map(v => ["papers", v, `Paper ${v}`]),
     ...S.F.topics.map(v => ["topics", v, topicName(v)]),
   ];
-  if (S.F.marksMin > 0 || S.F.marksMax < maxMarks) pills.push(["marks", "", `Marks ${S.F.marksMin}–${Math.min(S.F.marksMax, maxMarks)}`]);
+  if (S.F.marksMin > 0 || S.F.marksMax < max) pills.push(["marks", "", `Marks ${S.F.marksMin}–${Math.min(S.F.marksMax, max)}`]);
   const el = $("#pills"), at = [...el.children].indexOf(document.activeElement);
   el.innerHTML = pills.map(([f, v, text]) =>
     `<button type="button" class="pill" data-f="${f}" data-v="${esc(v)}" aria-label="Remove filter ${esc(text)}">${esc(text)}${icon("close")}</button>`).join("");
   // Keep keyboard focus in the toolbar when the focused pill was just removed.
   if (at >= 0) (el.children[Math.min(at, el.children.length - 1)] ?? $("#addFilter")).focus();
+}
+
+// The + Filter popover. It sits after its trigger so Tab order follows; built on each open, then kept in step by sync.
+export const filterPanel = Object.assign(document.createElement("div"), { className: "popover", id: "filterPanel", tabIndex: -1 });
+filterPanel.setAttribute("role", "dialog");
+filterPanel.setAttribute("aria-label", "Filters");
+$("#addFilter").after(filterPanel);
+$("#addFilter").setAttribute("aria-haspopup", "dialog");
+$("#addFilter").setAttribute("aria-expanded", "false");
+$("#addFilter").setAttribute("aria-controls", filterPanel.id);
+
+export function renderFilterPanel() {
+  const base = subjectQuestions(), max = maxMarks();
+  const group = (title, f, values, text, has, cls = "") => `<fieldset><legend class="sec">${title}</legend><div class="opts ${cls}">${values.map(v =>
+    `<label class="opt"><input type="checkbox" data-f="${f}" value="${esc(v)}"><span class="nav-label">${esc(text(v))}</span><span class="nav-count">${base.filter(q => has(q, v)).length}</span></label>`).join("")}</div></fieldset>`;
+  const range = (f, text) => `<label class="range"><span>${text}</span><input type="range" data-f="${f}" min="0" max="${max}" step="1" aria-label="${text}imum marks"></label>`;
+  const topics = uniq(base.flatMap(q => q.topics)).sort((a, b) => topicName(a).localeCompare(topicName(b)));
+  filterPanel.innerHTML = [
+    group("Year", "years", uniq(base.map(q => q.year)).sort((a, b) => b - a), String, (q, v) => q.year === v, "cols"),
+    group("Session", "sessions", uniq(base.map(q => q.session)).sort((a, b) => SESSION_ORDER[a] - SESSION_ORDER[b]), v => SESSION_SHORT[v], (q, v) => q.session === v, "cols"),
+    group("Paper", "papers", uniq(base.map(q => q.paper)).sort((a, b) => a - b), v => `Paper ${v}`, (q, v) => q.paper === v, "cols"),
+    topics.length > 1 ? group("Topic", "topics", topics, topicName, (q, v) => q.topics.includes(v)) : "",
+    `<fieldset><legend class="sec">Marks <output></output></legend>${range("marksMin", "Min")}${range("marksMax", "Max")}</fieldset>`,
+  ].join("");
+  syncFilterPanel();
+}
+
+// Checks and slider positions follow S.F in place: rebuilding would drop focus and break a drag.
+export function syncFilterPanel() {
+  const out = filterPanel.querySelector("output");
+  if (!out) return; // never opened
+  const max = maxMarks(), lo = Math.min(S.F.marksMin, max), hi = Math.min(S.F.marksMax, max);
+  for (const i of filterPanel.querySelectorAll("[type=checkbox]")) i.checked = S.F[i.dataset.f].some(v => String(v) === i.value);
+  filterPanel.querySelector("[data-f=marksMin]").value = lo;
+  filterPanel.querySelector("[data-f=marksMax]").value = hi;
+  out.textContent = `${lo}–${hi}`;
 }
 
 function row(q) {

@@ -23,6 +23,7 @@
   --sheet: #fff;
   --ok: #2f9e6a;
   --warn: #b98900;
+  --shadow: rgba(0, 0, 0, .12);
   --paper-filter: none;
   --dark-only: none;
   --light-only: inline-flex;
@@ -50,6 +51,7 @@
   --sheet: #141414;
   --ok: #4cb782;
   --warn: #f2c94c;
+  --shadow: rgba(0, 0, 0, .5);
   --paper-filter: invert(.92) hue-rotate(180deg);
   --dark-only: inline-flex;
   --light-only: none;
@@ -73,6 +75,7 @@
     --sheet: #141414;
     --ok: #4cb782;
     --warn: #f2c94c;
+    --shadow: rgba(0, 0, 0, .5);
     --paper-filter: invert(.92) hue-rotate(180deg);
     --dark-only: inline-flex;
     --light-only: none;
@@ -211,6 +214,42 @@ kbd {
 .search input::placeholder { color: var(--text-3); }
 .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .search:focus-within kbd { visibility: hidden; }
+
+/* ---------- Filter popover ---------- */
+/* Transitions, not keyframes, so a reopen mid-close just reverses. Closes (100ms) faster than it opens (150ms). */
+.popover {
+  position: fixed; z-index: 10; width: 264px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 8px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px var(--shadow);
+  opacity: 0; transform: scale(.96); visibility: hidden; pointer-events: none;
+  transition: opacity .1s var(--ease-out), transform .1s var(--ease-out), visibility 0s .1s;
+}
+.popover.open {
+  opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+  transition: opacity .15s var(--ease-out), transform .15s var(--ease-out), visibility 0s;
+}
+.popover:focus { outline: none; }
+.popover fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.popover legend { margin: 0; padding: 8px 8px 4px; }
+.opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+.opts.cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opt { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 8px; border-radius: 6px; color: var(--text-2); cursor: pointer; }
+.opt:hover { background: var(--hover); color: var(--text); }
+.opt:has(:checked) { color: var(--text); }
+.opt input {
+  appearance: none; flex: none; display: grid; place-items: center; width: 14px; height: 14px; margin: 0;
+  border: 1.5px solid var(--text-3); border-radius: 4px; cursor: pointer;
+}
+.opt input:checked { background: var(--accent); border-color: var(--accent); }
+.opt input:checked::after { content: ""; width: 4px; height: 7px; margin-top: -2px; border: solid var(--on-accent); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.popover output { margin-left: 4px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.range { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 8px; color: var(--text-2); }
+.range span { width: 24px; }
+/* Drawn by hand: the native unfilled track is near-white in dark mode. */
+.range input { appearance: none; flex: 1; min-width: 0; height: 16px; margin: 0; background: none; cursor: pointer; }
+.range input::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: var(--text-3); }
+.range input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: var(--accent); }
+.range input::-moz-range-track { height: 2px; border-radius: 1px; background: var(--text-3); }
+.range input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent); }
 
 /* ---------- Rows ---------- */
 .rows { min-height: 0; overflow-y: auto; }

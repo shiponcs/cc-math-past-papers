@@ -1,8 +1,8 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
 import { emptyFilters, sanitizeFilters, haystack, label, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
 import { S, loadSaved, saveFilters, recompute, setProgress, topicName } from "./js/state.js";
-import { icon, esc } from "./js/ui.js";
-import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select } from "./js/list.js";
+import { icon, esc, openPopover, closePopover, isOverlayOpen } from "./js/ui.js";
+import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select, filterPanel, renderFilterPanel, syncFilterPanel } from "./js/list.js";
 
 const $ = s => document.querySelector(s);
 
@@ -14,7 +14,7 @@ const currentId = () => (location.hash.match(/^#\/q\/(.+)$/) || [])[1];
 
 function refresh() {
   recompute(); saveFilters();
-  renderSidebar(); renderToolbar(); renderRows(); renderPreview();
+  renderSidebar(); renderToolbar(); renderRows(); renderPreview(); syncFilterPanel();
 }
 
 // D / S / R and the preview buttons: each toggles off when already set.
@@ -47,6 +47,7 @@ function renderReader(id) {
 /* ---------- Routing ---------- */
 function route() {
   if (!ready()) return;
+  closePopover({ restoreFocus: false });
   const id = currentId();
   $("#app").hidden = !!id;
   $("#reader").hidden = !id;
@@ -100,15 +101,53 @@ $("#pills").addEventListener("click", e => {
   refresh();
 });
 
+$("#addFilter").addEventListener("click", e => {
+  if (isOverlayOpen()) return closePopover();
+  if (!ready()) return;
+  renderFilterPanel();
+  openPopover(e.currentTarget, filterPanel);
+});
+
+filterPanel.addEventListener("change", e => {
+  const { type, value, dataset: { f } } = e.target;
+  if (type !== "checkbox") return;
+  S.F[f] = toggleValue(S.F[f], f === "years" || f === "papers" ? Number(value) : value);
+  refresh();
+});
+
+// "input", not "change": the rows follow a slider drag. Neither thumb can pass the other.
+filterPanel.addEventListener("input", e => {
+  const { type, value, dataset: { f } } = e.target;
+  if (type !== "range") return;
+  S.F[f] = f === "marksMin" ? Math.min(Number(value), S.F.marksMax) : Math.max(Number(value), S.F.marksMin);
+  refresh();
+});
+
+// A mouse-picked sort hands focus back to the list, so J/D/S/R work and arrows don't re-sort.
+let sortByPointer = false;
+$("#sort").addEventListener("pointerdown", () => { sortByPointer = true; });
+$("#sort").addEventListener("keydown", () => { sortByPointer = false; });
+
 $("#sort").addEventListener("change", e => {
   S.F.sort = e.target.value;
   if (ready()) refresh();
+  if (sortByPointer) leaveControl();
 });
 
 $("#preview").addEventListener("click", e => {
   const action = e.target.closest("[data-action]")?.dataset.action;
   if (action === "open") location.hash = `#/q/${S.selectedId}`;
   else if (action) toggleOnList(S.selectedId, action);
+});
+
+// Focus must not stay parked on a mouse-clicked control, or Enter would repeat it instead of opening the row.
+// Keyboard activation (detail 0) keeps its focus. Runs after the control's own handler has re-rendered.
+function leaveControl() {
+  document.activeElement.blur();
+  $("#rows").focus({ preventScroll: true }); // no-op when the list is empty (not focusable)
+}
+document.addEventListener("click", e => {
+  if (e.detail && !currentId() && document.activeElement.matches("button, a")) leaveControl();
 });
 
 $("#themeToggle").addEventListener("click", () => {
@@ -122,10 +161,12 @@ $("#themeToggle").addEventListener("click", () => {
 /* ---------- Keyboard ---------- */
 addEventListener("keydown", e => {
   const id = currentId();
-  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-  const intent = keyIntent(e.key, { route: id ? "reader" : "list", typing, overlay: false, mod: e.metaKey || e.ctrlKey || e.altKey });
+  // Checkboxes and sliders take no text, so Esc on them closes the popover rather than just blurring.
+  const typing = document.activeElement.matches("input:not([type=checkbox], [type=range]), select, textarea");
+  const intent = keyIntent(e.key, { route: id ? "reader" : "list", typing, overlay: isOverlayOpen(), mod: e.metaKey || e.ctrlKey || e.altKey });
   if (intent === "focusSearch") { e.preventDefault(); if (id) { location.hash = "#/"; route(); } $("#search").focus(); }
   else if (intent === "blur") document.activeElement.blur();
+  else if (intent === "closeOverlay") { e.preventDefault(); closePopover(); }
   else if (intent === "back") location.hash = "#/";
   else if (id && ready()) {
     const pos = readerPosition(S.visible, id);
@@ -142,7 +183,7 @@ addEventListener("keydown", e => {
       select(moveSelection(S.visible, S.selectedId, intent === "next" ? 1 : -1), { scroll: true });
     }
     else if (intent === "open") { if (!onControl) { e.preventDefault(); location.hash = `#/q/${S.selectedId}`; } }
-    else toggleOnList(S.selectedId, intent);
+    else if (intent === "done" || intent === "review" || intent === "star") toggleOnList(S.selectedId, intent);
   }
 });
 

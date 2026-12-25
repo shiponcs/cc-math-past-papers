@@ -1,4 +1,4 @@
-// Small UI helpers shared by the views: HTML escaping and inline SVG icons (16px, stroke = currentColor).
+// Small UI helpers shared by the views: HTML escaping, inline SVG icons (16px, stroke = currentColor) and the popover.
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const PATHS = {
@@ -21,3 +21,41 @@ const PATHS = {
 
 export const icon = name =>
   `<svg class="icon icon-${name}" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name] ?? ""}</svg>`;
+
+/* ---------- Popover: the panel's CSS transitions on .open; this only places it and manages focus. ---------- */
+let pop = null; // { trigger, panel, listeners } while open
+
+export const isOverlayOpen = () => pop !== null;
+
+// Under the trigger, kept inside the window; it scales from the trigger's top-left corner.
+function place({ trigger, panel }) {
+  const t = trigger.getBoundingClientRect(), top = t.bottom + 6;
+  const left = Math.max(8, Math.min(t.left, innerWidth - panel.offsetWidth - 8));
+  Object.assign(panel.style, { left: `${left}px`, top: `${top}px`, maxHeight: `${innerHeight - top - 8}px`, transformOrigin: `${t.left - left}px ${t.top - top}px` });
+}
+
+export function openPopover(trigger, panel) {
+  closePopover();
+  const listeners = new AbortController(), { signal } = listeners;
+  pop = { trigger, panel, listeners };
+  place(pop);
+  panel.classList.add("open");
+  trigger.setAttribute("aria-expanded", "true");
+  // Outside clicks and tabbing away close it, leaving focus wherever the user went.
+  const outside = el => el && !panel.contains(el) && !trigger.contains(el);
+  document.addEventListener("pointerdown", e => { if (outside(e.target)) closePopover({ restoreFocus: false }); }, { capture: true, signal });
+  panel.addEventListener("focusout", e => { if (outside(e.relatedTarget)) closePopover({ restoreFocus: false }); }, { signal });
+  addEventListener("resize", () => place(pop), { signal });
+  panel.scrollTop = 0;
+  (panel.querySelector("input, button") ?? panel).focus({ preventScroll: true });
+}
+
+export function closePopover({ restoreFocus = true } = {}) {
+  if (!pop) return;
+  const { trigger, panel, listeners } = pop;
+  pop = null;
+  listeners.abort();
+  panel.classList.remove("open");
+  trigger.setAttribute("aria-expanded", "false");
+  if (restoreFocus) trigger.focus({ preventScroll: true });
+}
