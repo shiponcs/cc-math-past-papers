@@ -1,8 +1,8 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
-import { emptyFilters, sanitizeFilters, haystack, label, readerPosition, toggleValue, keyIntent } from "./js/logic.js";
+import { emptyFilters, sanitizeFilters, haystack, label, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
 import { S, loadSaved, saveFilters, recompute, setProgress, topicName } from "./js/state.js";
 import { icon, esc } from "./js/ui.js";
-import { renderSidebar, renderRows } from "./js/list.js";
+import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select } from "./js/list.js";
 
 const $ = s => document.querySelector(s);
 
@@ -14,7 +14,19 @@ const currentId = () => (location.hash.match(/^#\/q\/(.+)$/) || [])[1];
 
 function refresh() {
   recompute(); saveFilters();
-  renderSidebar(); renderRows();
+  renderSidebar(); renderToolbar(); renderRows(); renderPreview();
+}
+
+// D / S / R and the preview buttons: each toggles off when already set.
+function toggle(id, intent) {
+  const s = S.progress[id] ?? {};
+  setProgress(id, intent === "star" ? { star: !s.star } : { status: s.status === intent ? "" : intent });
+}
+
+// On the list only counts, that row and the preview change; the row stays put until the filters next change.
+function toggleOnList(id, intent) {
+  toggle(id, intent);
+  renderSidebar(); renderRow(id); renderPreview();
 }
 
 /* ---------- Reader (bare placeholder until Task 5) ---------- */
@@ -66,10 +78,37 @@ $("#rows").addEventListener("click", e => {
   if (e.target.closest("[data-action=clear]")) {
     S.F = { ...emptyFilters(), sort: S.F.sort };
     $("#search").value = "";
-    return refresh();
+    refresh();
+    return $("#rows").focus(); // the button that had focus is gone
   }
   const r = e.target.closest(".row");
   if (r) location.hash = `#/q/${r.dataset.id}`;
+});
+
+// mousemove, not mouseover: rows scrolling under a resting pointer must not steal the keyboard selection.
+$("#rows").addEventListener("mousemove", e => {
+  const r = e.target.closest(".row");
+  if (r) select(r.dataset.id, { scroll: false });
+});
+
+$("#pills").addEventListener("click", e => {
+  const b = e.target.closest(".pill");
+  if (!b) return;
+  const { f, v } = b.dataset;
+  if (f === "marks") { const { marksMin, marksMax } = emptyFilters(); Object.assign(S.F, { marksMin, marksMax }); }
+  else S.F[f] = S.F[f].filter(x => String(x) !== v);
+  refresh();
+});
+
+$("#sort").addEventListener("change", e => {
+  S.F.sort = e.target.value;
+  if (ready()) refresh();
+});
+
+$("#preview").addEventListener("click", e => {
+  const action = e.target.closest("[data-action]")?.dataset.action;
+  if (action === "open") location.hash = `#/q/${S.selectedId}`;
+  else if (action) toggleOnList(S.selectedId, action);
 });
 
 $("#themeToggle").addEventListener("click", () => {
@@ -88,13 +127,22 @@ addEventListener("keydown", e => {
   if (intent === "focusSearch") { e.preventDefault(); if (id) { location.hash = "#/"; route(); } $("#search").focus(); }
   else if (intent === "blur") document.activeElement.blur();
   else if (intent === "back") location.hash = "#/";
-  else if (id && ready()) { // list intents (next/prev/open/done/star on the selection) arrive in Task 3
-    const pos = readerPosition(S.visible, id), s = S.progress[id] ?? {};
+  else if (id && ready()) {
+    const pos = readerPosition(S.visible, id);
     if (intent === "next" && pos.next) location.hash = `#/q/${pos.next}`;
     else if (intent === "prev" && pos.prev) location.hash = `#/q/${pos.prev}`;
     else if (intent === "toggleMs") { S.msOpen = !S.msOpen; renderReader(id); }
-    else if (intent === "done" || intent === "review") { setProgress(id, { status: s.status === intent ? "" : intent }); renderReader(id); }
-    else if (intent === "star") { setProgress(id, { star: !s.star }); renderReader(id); }
+    else if (intent === "done" || intent === "review" || intent === "star") { toggle(id, intent); renderReader(id); }
+  }
+  else if (!id && intent && S.selectedId) {
+    const onControl = document.activeElement.closest("button, a");
+    if (intent === "next" || intent === "prev") {
+      e.preventDefault();
+      if (onControl) $("#rows").focus({ preventScroll: true }); // so Enter then opens the row, not the control
+      select(moveSelection(S.visible, S.selectedId, intent === "next" ? 1 : -1), { scroll: true });
+    }
+    else if (intent === "open") { if (!onControl) { e.preventDefault(); location.hash = `#/q/${S.selectedId}`; } }
+    else toggleOnList(S.selectedId, intent);
   }
 });
 

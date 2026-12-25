@@ -9,6 +9,8 @@ const PATHS = {
   star: '<path d="M8 2.3l1.73 3.5 3.87.56-2.8 2.73.66 3.85L8 11.12l-3.46 1.82.66-3.85-2.8-2.73 3.87-.56z"/>',
   search: '<circle cx="7.25" cy="7.25" r="4.5"/><path d="m10.6 10.6 2.9 2.9"/>',
   filter: '<path d="M2.5 4.5h11M4.5 8h7M6.5 11.5h3"/>',
+  check: '<path d="m3.5 8.5 3 3 6-6.5"/>',
+  plus: '<path d="M8 3.5v9M3.5 8h9"/>',
   close: '<path d="m4.5 4.5 7 7m0-7-7 7"/>',
   "chevron-left": '<path d="M9.75 3.75 5.5 8l4.25 4.25"/>',
   "chevron-right": '<path d="M6.25 3.75 10.5 8l-4.25 4.25"/>',
