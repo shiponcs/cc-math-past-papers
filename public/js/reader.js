@@ -6,6 +6,8 @@ import { icon, esc } from "./ui.js";
 import { renderSidebar } from "./list.js";
 
 const el = document.getElementById("reader");
+const stacked = matchMedia("(max-width: 899px)"); // same breakpoint as styles.css
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const part = name => el.querySelector(`[data-part=${name}]`);
 const button = action => el.querySelector(`[data-action=${action}]`);
 const hint = (keys, text) => `<span>${keys.map(k => `<kbd>${k}</kbd>`).join(" ")} ${text}</span>`;
@@ -49,7 +51,7 @@ function syncMarkScheme() {
 
 export function renderReader(id) {
   const q = S.all.find(x => x.id === id);
-  if (!q) { location.hash = "#/"; return; }
+  if (!q) { location.replace("#/"); return; } // replace: Back must not loop to the bad URL
   const entering = !el.firstElementChild;
   if (entering) el.innerHTML = SHELL;
   el.dataset.id = id;
@@ -78,6 +80,14 @@ export function toggleMarkScheme() {
   S.msOpen = !S.msOpen;
   if (!S.msOpen && part("ms").contains(document.activeElement)) part("q").focus({ preventScroll: true });
   syncMarkScheme();
+  if (S.msOpen && stacked.matches) revealMarkScheme();
+}
+
+// Stacked, the pane opens below a tall question. Scrolls only the body, and only vertically: scrollIntoView would
+// also shift it sideways by the pane's entry translateX.
+function revealMarkScheme() {
+  const body = part("body");
+  body.scrollTo({ top: part("ms").offsetTop - body.offsetTop, behavior: reducedMotion.matches ? "instant" : "smooth" });
 }
 
 // After D / S / R: only the three buttons and the sidebar counts change.

@@ -13,9 +13,13 @@ document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.
 const ready = () => S.DB !== null;
 const currentId = () => (location.hash.match(/^#\/q\/(.+)$/) || [])[1];
 
-function refresh() {
-  recompute(); saveFilters();
+function render() {
   renderSidebar(); renderToolbar(); renderRows(); renderPreview(); syncFilterPanel();
+}
+
+// The filters changed: filter and sort again, save, render.
+function refresh() {
+  recompute(); saveFilters(); render();
 }
 
 // D / S / R and the preview buttons: each toggles off when already set.
@@ -55,7 +59,7 @@ function route() {
   S.msOpen = false;
   $("#reader").replaceChildren();
   document.title = "Past Paper Navigator";
-  refresh(); // progress may have changed in the reader
+  render(); // progress may have changed in the reader, but rows stay put until the filters change: no recompute
   if (leavingReader) {
     $("#rows").focus({ preventScroll: true });
     select(S.selectedId, { scroll: true });
@@ -67,7 +71,7 @@ addEventListener("hashchange", route);
 $("#search").addEventListener("input", e => {
   S.F.q = e.target.value;
   if (!ready()) return; // init keeps this typed query when it sanitises the saved filters
-  if (currentId()) location.hash = "#/"; else refresh();
+  if (currentId()) { recompute(); location.hash = "#/"; } else refresh(); // route() only renders
 });
 
 $("#sidebar").addEventListener("click", e => {
