@@ -1,0 +1,21 @@
+// Small UI helpers shared by the views: HTML escaping and inline SVG icons (16px, stroke = currentColor).
+export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const PATHS = {
+  all: '<rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M2.5 9.5h3l1 1.5h3l1-1.5h3"/>',
+  todo: '<circle cx="8" cy="8" r="5.5"/>',
+  done: '<circle cx="8" cy="8" r="5.5"/><path d="m5.75 8.1 1.6 1.6 2.9-3.2"/>',
+  review: '<circle cx="8" cy="8" r="5.5" stroke-dasharray="2.4 2"/>',
+  star: '<path d="M8 2.3l1.73 3.5 3.87.56-2.8 2.73.66 3.85L8 11.12l-3.46 1.82.66-3.85-2.8-2.73 3.87-.56z"/>',
+  search: '<circle cx="7.25" cy="7.25" r="4.5"/><path d="m10.6 10.6 2.9 2.9"/>',
+  filter: '<path d="M2.5 4.5h11M4.5 8h7M6.5 11.5h3"/>',
+  close: '<path d="m4.5 4.5 7 7m0-7-7 7"/>',
+  "chevron-left": '<path d="M9.75 3.75 5.5 8l4.25 4.25"/>',
+  "chevron-right": '<path d="M6.25 3.75 10.5 8l-4.25 4.25"/>',
+  sun: '<circle cx="8" cy="8" r="2.75"/><path d="M8 1.75v1.25m0 10v1.25M1.75 8H3m10 0h1.25M3.58 3.58l.88.88m7.08 7.08.88.88m-8.84 0 .88-.88m7.08-7.08.88-.88"/>',
+  moon: '<path d="M13.25 9.75A5.5 5.5 0 0 1 6.25 2.75a5.5 5.5 0 1 0 7 7z"/>',
+  menu: '<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>',
+};
+
+export const icon = name =>
+  `<svg class="icon icon-${name}" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name] ?? ""}</svg>`;
