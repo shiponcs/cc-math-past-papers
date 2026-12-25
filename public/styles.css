@@ -369,7 +369,6 @@ kbd {
   .pane-ms { border-left: 0; border-top: 1px solid var(--border); }
   .reader-bar .chip { display: none; }
   .pane-meta { display: inline; font-family: var(--mono); font-weight: 450; }
-  .pane-ms .pane-label span { display: none; }
 }
 
 /* ---------- Toast ---------- */
@@ -447,6 +446,7 @@ kbd {
   .phone-only { display: inline-flex; }
   .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .reader-foot { display: none; }
+  .pane-ms .pane-label span { display: none; } /* "M to hide" */
   .pane { padding: 12px; }
 }
 

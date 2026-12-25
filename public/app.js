@@ -81,6 +81,7 @@ const phone = matchMedia("(max-width: 759px)"); // same breakpoint as styles.css
 function placeControls() {
   closePopover({ restoreFocus: false });
   closeSheet({ restoreFocus: false });
+  $("#sidebar").style.transform = ""; // a sheet drag-closed under reduced motion keeps its offset
   filterPanel.removeAttribute("style"); // the popover's placement
   filterPanel.setAttribute("role", phone.matches ? "group" : "dialog");
   if (phone.matches) $("#sheetExtras").append($("#sort"), filterPanel);
