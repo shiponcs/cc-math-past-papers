@@ -1,8 +1,7 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const SESSION_SHORT = { "Feb/March": "Feb/Mar", "May/June": "May/Jun", "Oct/Nov": "Oct/Nov" };
-const SESSION_ORDER = { "Feb/March": 1, "May/June": 2, "Oct/Nov": 3 };
+import { SESSION_SHORT, SESSION_ORDER, label, haystack, emptyFilters, sanitizeFilters, statusOf, filterQuestions, applyProgress, keyIntent } from "./js/logic.js";
 
 let DB, ALL = [];
 const store = {
@@ -10,39 +9,15 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 let progress = store.get("progress", {}); // id -> {status:'done'|'review', star:bool}
-const emptyFilters = () => ({ subject: "", topics: [], years: [], sessions: [], papers: [], status: "", marksMin: 0, marksMax: 99, q: "", sort: "new" });
-let F = { ...emptyFilters(), ...store.get("filters", {}) }; delete F.variants;
+let F = emptyFilters(); // restored from storage in init, once the data is loaded
 let visible = [];
 
-const label = q => `${SESSION_SHORT[q.session]} ${q.year} · Paper ${q.paper} · Q${q.question}`;
 const shortCode = q => q.id.split("-").slice(1).join(" ");
 const topicName = id => DB.topics[id]?.name ?? id;
-const state = q => progress[q.id] ?? {};
-
-function haystack(q) {
-  return [q.id, q.year, q.session, `paper ${q.paper}`, `qp${q.paper}`, `p${q.paper}`, `q${q.question}`, `question ${q.question}`,
-    `${q.marks} marks`, q.subject, ...q.topics.map(topicName)].join(" ").toLowerCase().replace(/[\/_-]/g, " ");
-}
+const state = q => statusOf(progress, q.id);
 
 function applyFilters() {
-  const toks = F.q.toLowerCase().replace(/[\/_-]/g, " ").split(/\s+/).filter(Boolean);
-  visible = ALL.filter(q =>
-    (!F.subject || q.subject === F.subject) &&
-    (!F.topics.length || q.topics.some(t => F.topics.includes(t))) &&
-    (!F.years.length || F.years.includes(q.year)) &&
-    (!F.sessions.length || F.sessions.includes(q.session)) &&
-    (!F.papers.length || F.papers.includes(q.paper)) &&
-    q.marks >= F.marksMin && q.marks <= F.marksMax &&
-    (!F.status || (F.status === "todo" ? !state(q).status : F.status === "star" ? state(q).star : state(q).status === F.status)) &&
-    toks.every(t => q._h.includes(t)));
-  const chrono = q => q.year * 10 + SESSION_ORDER[q.session];
-  const cmp = {
-    new: (a, b) => chrono(b) - chrono(a) || a.paper - b.paper || a.question - b.question,
-    old: (a, b) => chrono(a) - chrono(b) || a.paper - b.paper || a.question - b.question,
-    marks: (a, b) => a.marks - b.marks || chrono(b) - chrono(a),
-    marksDesc: (a, b) => b.marks - a.marks || chrono(b) - chrono(a),
-  }[F.sort];
-  visible.sort(cmp);
+  visible = filterQuestions(ALL, F, progress);
   store.set("filters", { ...F, q: "" });
 }
 
@@ -138,7 +113,7 @@ function renderReader(id) {
     <div id="ms">${showMS ? msHtml(q) : ""}</div>
     <p class="hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>M</kbd> mark scheme · <kbd>D</kbd> done · <kbd>S</kbd> star · <kbd>Esc</kbd> back to list</p></div>`;
   window.scrollTo(0, 0);
-  const set = patch => { progress[q.id] = { ...state(q), ...patch }; if (!progress[q.id].status) delete progress[q.id].status; store.set("progress", progress); renderFilters(); renderReader(id); };
+  const set = patch => { progress = applyProgress(progress, q.id, patch); store.set("progress", progress); renderFilters(); renderReader(id); };
   $("#star").onclick = () => set({ star: !s.star });
   $("#done").onclick = () => set({ status: s.status === "done" ? "" : "done" });
   $("#review").onclick = () => set({ status: s.status === "review" ? "" : "review" });
@@ -175,17 +150,21 @@ $("#themeToggle").onclick = () => {
   document.documentElement.dataset.theme = t; try { localStorage.setItem("theme", t); } catch {}
 };
 addEventListener("keydown", e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const id = currentId();
   const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-  if (e.key === "/" && !typing) { e.preventDefault(); $("#search").focus(); return; }
-  if (e.key === "Escape") { if (typing) document.activeElement.blur(); else location.hash = "#/"; return; }
-  const id = currentId(); if (!id || typing) return;
-  const i = visible.findIndex(x => x.id === id), k = e.key.toLowerCase();
-  if ((k === "arrowright" || k === "j") && visible[i + 1]) location.hash = `#/q/${visible[i + 1].id}`;
-  else if ((k === "arrowleft" || k === "k") && visible[i - 1]) location.hash = `#/q/${visible[i - 1].id}`;
-  else if (k === "m") toggleMS();
-  else if (k === "d") $("#done").click();
-  else if (k === "s") $("#star").click();
+  const intent = keyIntent(e.key, { route: id ? "reader" : "list", typing, overlay: false, mod: e.metaKey || e.ctrlKey || e.altKey });
+  if (intent === "focusSearch") { e.preventDefault(); $("#search").focus(); }
+  else if (intent === "blur") document.activeElement.blur();
+  else if (intent === "back") location.hash = "#/";
+  else if (id) { // the other intents act on the open question; on the list they do nothing yet
+    const i = visible.findIndex(x => x.id === id);
+    if (intent === "next" && visible[i + 1]) location.hash = `#/q/${visible[i + 1].id}`;
+    else if (intent === "prev" && visible[i - 1]) location.hash = `#/q/${visible[i - 1].id}`;
+    else if (intent === "toggleMs") toggleMS();
+    else if (intent === "done") $("#done").click();
+    else if (intent === "star") $("#star").click();
+    else if (intent === "review") $("#review").click();
+  }
 });
 
 async function init() {
@@ -195,12 +174,8 @@ async function init() {
     $("#main").innerHTML = `<div class="empty"><p><strong>Couldn't load data/questions.json.</strong></p><p>Serve this folder over HTTP (e.g. <code>python3 -m http.server</code>) rather than opening the file directly.</p></div>`;
     return;
   }
-  ALL = Object.values(DB.questions).map(q => ({ ...q, _h: haystack({ ...q }) }));
-  // drop stale filter values (e.g. after data changes)
-  const has = (k, v) => ALL.some(q => (Array.isArray(q[k]) ? q[k].includes(v) : q[k] === v));
-  F.topics = F.topics.filter(t => has("topics", t)); F.years = F.years.filter(y => has("year", y));
-  F.sessions = F.sessions.filter(s => has("session", s)); F.papers = F.papers.filter(p => has("paper", p));
-  if (F.subject && !DB.subjects[F.subject]) F.subject = "";
+  ALL = Object.values(DB.questions).map(q => ({ ...q, _h: haystack(q, topicName) }));
+  F = sanitizeFilters(store.get("filters", null), ALL, DB.subjects); // drops stale values (e.g. after data changes)
   applyFilters(); renderFilters(); route();
 }
 init();
