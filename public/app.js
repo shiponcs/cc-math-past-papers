@@ -1,7 +1,7 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
 import { emptyFilters, sanitizeFilters, haystack, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
 import { S, loadSaved, saveFilters, recompute, setProgress, topicName } from "./js/state.js";
-import { icon, toast, instantly, openPopover, closePopover, isOverlayOpen } from "./js/ui.js";
+import { icon, toast, instantly, openPopover, closePopover, openSheet, closeSheet, isOverlayOpen } from "./js/ui.js";
 import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select, filterPanel, renderFilterPanel, syncFilterPanel } from "./js/list.js";
 import { renderReader, focusQuestion, toggleMarkScheme, updateReaderActions } from "./js/reader.js";
 
@@ -59,6 +59,7 @@ $("#reader").addEventListener("click", e => {
 function route() {
   if (!ready()) return;
   closePopover({ restoreFocus: false });
+  closeSheet({ restoreFocus: false });
   const id = currentId(), leavingReader = !id && !$("#reader").hidden;
   $("#app").hidden = !!id;
   $("#reader").hidden = !id;
@@ -74,6 +75,25 @@ function route() {
 }
 addEventListener("hashchange", route);
 
+/* ---------- Phones: the sidebar is a bottom sheet, and takes the sort and filter controls in with it. ---------- */
+const phone = matchMedia("(max-width: 759px)"); // same breakpoint as styles.css
+
+function placeControls() {
+  closePopover({ restoreFocus: false });
+  closeSheet({ restoreFocus: false });
+  filterPanel.removeAttribute("style"); // the popover's placement
+  filterPanel.setAttribute("role", phone.matches ? "group" : "dialog");
+  if (phone.matches) $("#sheetExtras").append($("#sort"), filterPanel);
+  else $("#addFilter").after(filterPanel, $("#sort"));
+}
+phone.addEventListener("change", placeControls);
+placeControls();
+
+$("#menuBtn").addEventListener("click", () => {
+  if (ready()) renderFilterPanel();
+  openSheet($("#sidebar"));
+});
+
 /* ---------- List wiring ---------- */
 $("#search").addEventListener("input", e => {
   S.F.q = e.target.value;
@@ -82,7 +102,7 @@ $("#search").addEventListener("input", e => {
 });
 
 $("#sidebar").addEventListener("click", e => {
-  const b = e.target.closest("[data-f]");
+  const b = e.target.closest(".nav[data-f]"); // the filter controls, inside the sidebar on phones, also have data-f
   if (!b || !ready()) return;
   const { f, v } = b.dataset;
   if (f === "status") S.F.status = v;
@@ -90,6 +110,7 @@ $("#sidebar").addEventListener("click", e => {
   else if (f === "topics") S.F.topics = toggleValue(S.F.topics, v);
   else if (f === "papers") S.F.papers = toggleValue(S.F.papers, Number(v));
   refresh();
+  closeSheet(); // so a phone user sees the result
 });
 
 $("#rows").addEventListener("click", e => {
@@ -160,6 +181,7 @@ $("#preview").addEventListener("click", e => {
 // Focus must not stay parked on a mouse-clicked control, or Enter would repeat it instead of opening the row.
 // Keyboard activation (detail 0) keeps its focus. Runs after the control's own handler has re-rendered.
 function leaveControl() {
+  if (isOverlayOpen()) return; // never push focus behind the popover or sheet
   document.activeElement.blur();
   $("#rows").focus({ preventScroll: true }); // no-op when the list is empty (not focusable)
 }
@@ -183,7 +205,7 @@ addEventListener("keydown", e => {
   const intent = keyIntent(e.key, { route: id ? "reader" : "list", typing, overlay: isOverlayOpen(), mod: e.metaKey || e.ctrlKey || e.altKey });
   if (intent === "focusSearch") { e.preventDefault(); if (id) { location.hash = "#/"; route(); } $("#search").focus(); }
   else if (intent === "blur") document.activeElement.blur();
-  else if (intent === "closeOverlay") { e.preventDefault(); closePopover(); }
+  else if (intent === "closeOverlay") { e.preventDefault(); closePopover(); closeSheet(); }
   else if (intent === "back") location.hash = "#/";
   else if (id) { if (ready() && intent) readerIntent(intent); }
   else if (!id && intent && S.selectedId) {

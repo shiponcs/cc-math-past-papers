@@ -1,5 +1,5 @@
-// Small UI helpers shared by the views: HTML escaping, inline SVG icons (16px, stroke = currentColor), the toast and
-// the popover.
+// Small UI helpers shared by the views: HTML escaping, inline SVG icons (16px, stroke = currentColor), the toast,
+// the popover and the bottom sheet.
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const PATHS = {
@@ -17,6 +17,7 @@ const PATHS = {
   "chevron-right": '<path d="M6.25 3.75 10.5 8l-4.25 4.25"/>',
   sun: '<circle cx="8" cy="8" r="2.75"/><path d="M8 1.75v1.25m0 10v1.25M1.75 8H3m10 0h1.25M3.58 3.58l.88.88m7.08 7.08.88.88m-8.84 0 .88-.88m7.08-7.08.88-.88"/>',
   moon: '<path d="M13.25 9.75A5.5 5.5 0 0 1 6.25 2.75a5.5 5.5 0 1 0 7 7z"/>',
+  sheet: '<path d="M4 2.5h5l3 3v8H4z"/><path d="M6.25 8.5h3.5m-3.5 2.5h3.5"/>',
   menu: '<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>',
 };
 
@@ -46,7 +47,7 @@ export function instantly(change) {
 /* ---------- Popover: the panel's CSS transitions on .open; this only places it and manages focus. ---------- */
 let pop = null; // { trigger, panel, listeners } while open
 
-export const isOverlayOpen = () => pop !== null;
+export const isOverlayOpen = () => pop !== null || sheet !== null;
 
 // Under the trigger, kept inside the window; it scales from the trigger's top-left corner.
 function place({ trigger, panel }) {
@@ -80,4 +81,76 @@ export function closePopover({ restoreFocus = true } = {}) {
   panel.classList.remove("open");
   trigger.setAttribute("aria-expanded", "false");
   if (restoreFocus) trigger.focus({ preventScroll: true });
+}
+
+/* ---------- Bottom sheet: CSS transitions on .open, so it can be interrupted; a drag on [data-grab] moves it directly. ---------- */
+let sheet = null; // { el, scrim, listeners, returnFocus } while open
+const DISMISS_PX = 80;
+
+export function openSheet(el) {
+  closePopover();
+  closeSheet();
+  const listeners = new AbortController(), { signal } = listeners;
+  const scrim = document.getElementById("scrim"), grab = el.querySelector("[data-grab]");
+  sheet = { el, scrim, listeners, returnFocus: document.activeElement };
+  for (const other of el.parentElement.children) other.inert = other !== el;
+  el.style.transform = ""; // a drag-close under reduced motion leaves it where it was let go
+  el.classList.add("open");
+  scrim.classList.add("open");
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-modal", "true");
+  el.tabIndex = -1;
+  el.scrollTop = 0;
+  el.focus({ preventScroll: true });
+
+  let drag = null; // { pointer, y, from }
+  const offset = e => Math.max(0, drag.from + e.clientY - drag.y);
+  const release = () => {
+    drag = null;
+    el.classList.remove("dragging");
+    scrim.classList.remove("dragging");
+    scrim.style.opacity = "";
+  };
+  grab.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button) return;
+    // Start from where it is now, which may be part-way through opening.
+    drag = { pointer: e.pointerId, y: e.clientY, from: new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 };
+    el.style.transform = `translateY(${drag.from}px)`;
+    el.classList.add("dragging");
+    scrim.classList.add("dragging");
+    grab.setPointerCapture(e.pointerId);
+  }, { signal });
+  grab.addEventListener("pointermove", e => {
+    if (e.pointerId !== drag?.pointer) return;
+    el.style.transform = `translateY(${offset(e)}px)`;
+    scrim.style.opacity = 1 - offset(e) / el.offsetHeight;
+  }, { signal });
+  const end = e => {
+    if (e.pointerId !== drag?.pointer) return;
+    if (e.type === "pointerup" && e.clientY - drag.y > DISMISS_PX) return closeSheet();
+    release();
+    el.style.transform = ""; // the transition takes it back to open
+  };
+  grab.addEventListener("pointerup", end, { signal });
+  grab.addEventListener("pointercancel", end, { signal });
+  // Keyboard / screen-reader activation only (detail 0): a tap on the handle does nothing.
+  grab.addEventListener("click", e => { if (!e.detail) closeSheet(); }, { signal });
+  scrim.addEventListener("click", () => closeSheet(), { signal });
+  signal.addEventListener("abort", () => {
+    release();
+    // Cleared, the transition slides it out from under the finger. Reduced motion only fades, so it must not jump back.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) el.style.transform = "";
+  });
+}
+
+export function closeSheet({ restoreFocus = true } = {}) {
+  if (!sheet) return;
+  const { el, scrim, listeners, returnFocus } = sheet;
+  sheet = null;
+  listeners.abort();
+  el.classList.remove("open");
+  scrim.classList.remove("open");
+  for (const other of el.parentElement.children) other.inert = false;
+  for (const a of ["role", "aria-modal", "tabindex"]) el.removeAttribute(a);
+  if (restoreFocus) returnFocus?.focus({ preventScroll: true });
 }

@@ -20,14 +20,14 @@ const SHELL = `
     <span class="pos" data-part="pos"></span>
     <button type="button" class="btn icon-btn" data-action="prev" aria-label="Previous question">${icon("chevron-left")}</button>
     <button type="button" class="btn icon-btn" data-action="next" aria-label="Next question">${icon("chevron-right")}</button>
-    <button type="button" class="btn" data-action="toggleMs" aria-controls="msPane">Mark scheme</button>
+    <button type="button" class="btn" data-action="toggleMs" aria-controls="msPane"><span class="phone-only">${icon("sheet")}</span><span class="btn-label">Mark scheme</span></button>
     <button type="button" class="btn icon-btn btn-star" data-action="star" aria-label="Star">${icon("star")}</button>
-    <button type="button" class="btn" data-action="review">Review</button>
+    <button type="button" class="btn" data-action="review"><span class="phone-only">${icon("review")}</span><span class="btn-label">Review</span></button>
     <button type="button" class="btn" data-action="done"></button>
   </header>
   <div class="reader-body" data-part="body">
     <section class="pane" data-part="q" tabindex="-1" aria-label="Question">
-      <div class="pane-inner"><h2 class="pane-label">Question</h2><div class="paper" data-part="qImages"></div></div>
+      <div class="pane-inner"><h2 class="pane-label">Question <span class="pane-meta" data-part="meta"></span></h2><div class="paper" data-part="qImages"></div></div>
     </section>
     <section class="pane pane-ms" id="msPane" data-part="ms" aria-label="Mark scheme">
       <div class="pane-inner"><h2 class="pane-label">Mark scheme <span><kbd>M</kbd> to hide</span></h2><div class="paper" data-part="msImages"></div></div>
@@ -40,7 +40,9 @@ function syncActions() {
   button("star").setAttribute("aria-pressed", Boolean(s.star));
   button("review").setAttribute("aria-pressed", s.status === "review");
   done.setAttribute("aria-pressed", s.status === "done");
-  done.innerHTML = s.status === "done" ? `${icon("check")}Done` : "Done";
+  // Off, the tick only shows on phones, where the label is hidden.
+  const tick = s.status === "done" ? icon("check") : `<span class="phone-only">${icon("check")}</span>`;
+  done.innerHTML = `${tick}<span class="btn-label">Done</span>`;
 }
 
 function syncMarkScheme() {
@@ -64,6 +66,7 @@ export function renderReader(id) {
   part("title").textContent = name;
   part("code").textContent = code(q);
   part("marks").textContent = `${q.marks} mark${q.marks === 1 ? "" : "s"}`;
+  part("meta").textContent = `${part("code").textContent} · ${part("marks").textContent}`; // stands in for the chips when stacked
   part("pos").textContent = pos.index >= 0 ? `${pos.index + 1} of ${pos.total}` : "—";
   button("prev").disabled = !pos.prev;
   button("next").disabled = !pos.next;

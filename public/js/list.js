@@ -68,7 +68,7 @@ $("#addFilter").setAttribute("aria-controls", filterPanel.id);
 
 export function renderFilterPanel() {
   const base = subjectQuestions(), max = maxMarks();
-  const group = (title, f, values, text, has, cls = "") => `<fieldset><legend class="sec">${title}</legend><div class="opts ${cls}">${values.map(v =>
+  const group = (title, f, values, text, has, cls = "") => `<fieldset data-group="${f}"><legend class="sec">${title}</legend><div class="opts ${cls}">${values.map(v =>
     `<label class="opt"><input type="checkbox" data-f="${f}" value="${esc(v)}"><span class="nav-label">${esc(text(v))}</span><span class="nav-count">${base.filter(q => has(q, v)).length}</span></label>`).join("")}</div></fieldset>`;
   const range = (f, text) => `<label class="range"><span>${text}</span><input type="range" data-f="${f}" min="0" max="${max}" step="1" aria-label="${text}imum marks"></label>`;
   const topics = uniq(base.flatMap(q => q.topics)).sort((a, b) => topicName(a).localeCompare(topicName(b)));

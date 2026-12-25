@@ -13,8 +13,10 @@
 <body>
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar" aria-label="Navigation">
+    <button type="button" class="grab" data-grab aria-label="Close menu"></button>
     <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">∑</span><span>Past Papers</span></a>
     <div class="sidebar-body" id="sidebarBody"></div>
+    <div class="sheet-extras" id="sheetExtras"><div class="sec">Sort</div></div>
     <div class="sidebar-foot">
       <button type="button" class="nav" id="themeToggle" aria-label="Toggle theme">
         <span class="dark-only" data-icon="sun"></span><span class="light-only" data-icon="moon"></span>
@@ -24,6 +26,7 @@
   </aside>
   <main class="main" id="main">
     <header class="toolbar" id="toolbar">
+      <button type="button" class="btn icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
       <h1 class="view-title"><span id="viewTitle">All questions</span><span class="view-count" id="viewCount"></span></h1>
       <div class="pills" id="pills" role="group" aria-label="Active filters"></div>
       <button type="button" class="btn btn-filter" id="addFilter"><span data-icon="plus"></span>Filter</button>
@@ -45,7 +48,7 @@
 </div>
 <section class="reader" id="reader" hidden></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="scrim" id="scrim" hidden></div>
+<div class="scrim" id="scrim"></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
