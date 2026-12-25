@@ -1,8 +1,9 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
-import { emptyFilters, sanitizeFilters, haystack, label, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
+import { emptyFilters, sanitizeFilters, haystack, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
 import { S, loadSaved, saveFilters, recompute, setProgress, topicName } from "./js/state.js";
-import { icon, esc, openPopover, closePopover, isOverlayOpen } from "./js/ui.js";
+import { icon, openPopover, closePopover, isOverlayOpen } from "./js/ui.js";
 import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select, filterPanel, renderFilterPanel, syncFilterPanel } from "./js/list.js";
+import { renderReader, toggleMarkScheme, updateReaderActions } from "./js/reader.js";
 
 const $ = s => document.querySelector(s);
 
@@ -29,31 +30,36 @@ function toggleOnList(id, intent) {
   renderSidebar(); renderRow(id); renderPreview();
 }
 
-/* ---------- Reader (bare placeholder until Task 5) ---------- */
-function renderReader(id) {
-  const q = S.all.find(x => x.id === id);
-  if (!q) { location.hash = "#/"; return; }
-  const pos = readerPosition(S.visible, id), s = S.progress[id] ?? {};
-  const imgs = (list, alt) => list.map(i => `<img src="data/${esc(i)}" alt="${esc(alt)}">`).join("");
-  $("#reader").innerHTML = `
-    <p><a href="#/">${icon("chevron-left")} All questions</a> · ${pos.index >= 0 ? `${pos.index + 1} of ${pos.total}` : "—"}</p>
-    <h1>${esc(label(q))} · ${q.marks} marks</h1>
-    <p>${s.status === "done" ? "Done" : s.status === "review" ? "Review" : "To do"}${s.star ? " · Starred" : ""} — keys: J/K next/prev, M mark scheme, D done, S star, R review, Esc back</p>
-    ${imgs(q.images.q, `Question ${q.question}, ${label(q)}`)}
-    ${S.msOpen ? `<h2>Mark scheme</h2>${imgs(q.images.ms, `Mark scheme, ${label(q)}`)}` : ""}`;
-  document.title = `${label(q)} · Past Paper Navigator`;
+/* ---------- Reader wiring ---------- */
+// Buttons (data-action) and keys share the same intent names.
+function readerIntent(intent) {
+  const id = currentId(), pos = readerPosition(S.visible, id);
+  if (intent === "next" || intent === "prev") { if (pos[intent]) location.hash = `#/q/${pos[intent]}`; }
+  else if (intent === "toggleMs") toggleMarkScheme();
+  else if (intent === "done" || intent === "review" || intent === "star") { toggle(id, intent); updateReaderActions(); }
 }
+
+$("#reader").addEventListener("click", e => {
+  const action = e.target.closest("[data-action]")?.dataset.action;
+  if (action) readerIntent(action);
+});
 
 /* ---------- Routing ---------- */
 function route() {
   if (!ready()) return;
   closePopover({ restoreFocus: false });
-  const id = currentId();
+  const id = currentId(), leavingReader = !id && !$("#reader").hidden;
   $("#app").hidden = !!id;
   $("#reader").hidden = !id;
-  if (id) { S.msOpen = false; renderReader(id); window.scrollTo(0, 0); return; }
+  if (id) return renderReader(id);
+  S.msOpen = false;
+  $("#reader").replaceChildren();
   document.title = "Past Paper Navigator";
   refresh(); // progress may have changed in the reader
+  if (leavingReader) {
+    $("#rows").focus({ preventScroll: true });
+    select(S.selectedId, { scroll: true });
+  }
 }
 addEventListener("hashchange", route);
 
@@ -168,13 +174,7 @@ addEventListener("keydown", e => {
   else if (intent === "blur") document.activeElement.blur();
   else if (intent === "closeOverlay") { e.preventDefault(); closePopover(); }
   else if (intent === "back") location.hash = "#/";
-  else if (id && ready()) {
-    const pos = readerPosition(S.visible, id);
-    if (intent === "next" && pos.next) location.hash = `#/q/${pos.next}`;
-    else if (intent === "prev" && pos.prev) location.hash = `#/q/${pos.prev}`;
-    else if (intent === "toggleMs") { S.msOpen = !S.msOpen; renderReader(id); }
-    else if (intent === "done" || intent === "review" || intent === "star") { toggle(id, intent); renderReader(id); }
-  }
+  else if (id) { if (ready() && intent) readerIntent(intent); }
   else if (!id && intent && S.selectedId) {
     const onControl = document.activeElement.closest("button, a");
     if (intent === "next" || intent === "prev") {

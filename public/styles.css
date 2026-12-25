@@ -318,12 +318,55 @@ kbd {
   .preview { display: none; }
 }
 
-/* ---------- Reader (placeholder until Task 5) ---------- */
-.reader { max-width: 900px; margin: 0 auto; padding: 24px; font-size: 14px; }
-.reader h1 { font-size: 16px; font-weight: 500; }
-.reader h2 { font-size: 14px; font-weight: 500; color: var(--text-2); }
-.reader a { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); text-decoration: none; }
-.reader img { display: block; width: 100%; margin: 0 0 12px; border-radius: 6px; filter: var(--paper-filter); }
+/* ---------- Reader: bar / panes / key hints ---------- */
+.reader { display: grid; grid-template-rows: 44px minmax(0, 1fr) 34px; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden; }
+.reader-bar { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 16px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.reader-bar .btn { flex: none; }
+.crumb { display: flex; align-items: center; gap: 6px; min-width: 0; margin-right: 2px; color: var(--text-2); }
+.crumb a { border-radius: 4px; text-decoration: none; }
+.crumb a:hover { color: var(--text); }
+.crumb h1 { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-size: 13px; font-weight: 500; }
+.chip { flex: none; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-2); font-size: 12px; line-height: 18px; }
+.chip.mono { font-family: var(--mono); }
+.pos { flex: none; margin-left: auto; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.icon-btn { justify-content: center; width: 28px; padding: 0; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn:disabled:hover { background: var(--hover); }
+.btn[data-action=toggleMs][aria-expanded=true] { background: var(--selected); }
+.btn[data-action=review][aria-pressed=true], .btn[data-action=done][aria-pressed=true] {
+  --tone: var(--warn);
+  border-color: color-mix(in srgb, var(--tone) 40%, transparent);
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  color: color-mix(in srgb, var(--tone) 65%, var(--text));
+}
+.btn[data-action=done][aria-pressed=true] { --tone: var(--ok); }
+
+.reader-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; transition: opacity .15s var(--ease-out); }
+.reader-body.split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pane { min-width: 0; min-height: 0; overflow-y: auto; padding: 16px 20px 20px; }
+.pane[tabindex]:focus-visible { outline: none; }
+.pane-inner { max-width: 860px; margin: 0 auto; }
+.pane-label { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--text-3); font-size: 11px; font-weight: 500; }
+.paper { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--sheet); }
+.paper img { display: block; width: 100%; filter: var(--paper-filter); }
+.paper img + img { margin-top: 10px; }
+.pane-ms { border-left: 1px solid var(--border); background: var(--panel); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
+/* Entry only: the body when the reader opens, the pane each time it goes from hidden to shown. */
+@starting-style {
+  .reader-body { opacity: 0; }
+  .pane-ms { opacity: 0; transform: translateX(12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane-ms { transition-property: opacity; }
+  @starting-style { .pane-ms { transform: none; } }
+}
+.reader-foot { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; padding: 0 16px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 11px; white-space: nowrap; }
+@media (max-width: 899px) {
+  .reader-body { display: block; overflow-y: auto; overflow-x: hidden; }
+  .pane { overflow: visible; }
+  .pane-ms { border-left: 0; border-top: 1px solid var(--border); }
+  .reader-bar .chip { display: none; }
+}
 
 /* ---------- Toast and scrim (Tasks 6 and 7) ---------- */
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); opacity: 0; pointer-events: none; }

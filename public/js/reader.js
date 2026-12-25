@@ -1,0 +1,87 @@
+// Reader screen: top bar, question pane, optional mark-scheme pane. The shell is built on entering and kept while
+// moving between questions, so content swaps instantly, focused buttons survive and the CSS entry fade runs once.
+import { code, label, readerPosition, statusOf } from "./logic.js";
+import { S } from "./state.js";
+import { icon, esc } from "./ui.js";
+import { renderSidebar } from "./list.js";
+
+const el = document.getElementById("reader");
+const part = name => el.querySelector(`[data-part=${name}]`);
+const button = action => el.querySelector(`[data-action=${action}]`);
+const hint = (keys, text) => `<span>${keys.map(k => `<kbd>${k}</kbd>`).join(" ")} ${text}</span>`;
+
+const SHELL = `
+  <header class="reader-bar">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="#/">All questions</a><span aria-hidden="true">/</span><h1 data-part="title"></h1></nav>
+    <span class="chip mono" data-part="code"></span>
+    <span class="chip" data-part="marks"></span>
+    <span class="pos" data-part="pos"></span>
+    <button type="button" class="btn icon-btn" data-action="prev" aria-label="Previous question">${icon("chevron-left")}</button>
+    <button type="button" class="btn icon-btn" data-action="next" aria-label="Next question">${icon("chevron-right")}</button>
+    <button type="button" class="btn" data-action="toggleMs" aria-controls="msPane">Mark scheme</button>
+    <button type="button" class="btn icon-btn btn-star" data-action="star" aria-label="Star">${icon("star")}</button>
+    <button type="button" class="btn" data-action="review">Review</button>
+    <button type="button" class="btn" data-action="done"></button>
+  </header>
+  <div class="reader-body" data-part="body">
+    <section class="pane" data-part="q" tabindex="-1" aria-label="Question">
+      <div class="pane-inner"><h2 class="pane-label">Question</h2><div class="paper" data-part="qImages"></div></div>
+    </section>
+    <section class="pane pane-ms" id="msPane" data-part="ms" aria-label="Mark scheme">
+      <div class="pane-inner"><h2 class="pane-label">Mark scheme <span><kbd>M</kbd> to hide</span></h2><div class="paper" data-part="msImages"></div></div>
+    </section>
+  </div>
+  <footer class="reader-foot">${[hint(["J", "K"], "next/prev"), hint(["M"], "mark scheme"), hint(["D"], "done"), hint(["S"], "star"), hint(["Esc"], "back")].join('<span aria-hidden="true">·</span>')}</footer>`;
+
+function syncActions() {
+  const s = statusOf(S.progress, el.dataset.id), done = button("done");
+  button("star").setAttribute("aria-pressed", Boolean(s.star));
+  button("review").setAttribute("aria-pressed", s.status === "review");
+  done.setAttribute("aria-pressed", s.status === "done");
+  done.innerHTML = s.status === "done" ? `${icon("check")}Done` : "Done";
+}
+
+function syncMarkScheme() {
+  part("ms").hidden = !S.msOpen;
+  part("body").classList.toggle("split", S.msOpen);
+  button("toggleMs").setAttribute("aria-expanded", S.msOpen);
+}
+
+export function renderReader(id) {
+  const q = S.all.find(x => x.id === id);
+  if (!q) { location.hash = "#/"; return; }
+  const entering = !el.firstElementChild;
+  if (entering) el.innerHTML = SHELL;
+  el.dataset.id = id;
+
+  const pos = readerPosition(S.visible, id), name = label(q);
+  if (pos.index >= 0) S.selectedId = id; // so Esc lands on this row
+  part("title").textContent = name;
+  part("code").textContent = code(q);
+  part("marks").textContent = `${q.marks} mark${q.marks === 1 ? "" : "s"}`;
+  part("pos").textContent = pos.index >= 0 ? `${pos.index + 1} of ${pos.total}` : "—";
+  button("prev").disabled = !pos.prev;
+  button("next").disabled = !pos.next;
+
+  const images = (list, alt) => list.map(i => `<img src="data/${esc(i)}" alt="${esc(alt)}">`).join("");
+  part("qImages").innerHTML = images(q.images.q, `Question ${q.question}, ${name}`);
+  part("msImages").innerHTML = images(q.images.ms, `Mark scheme, ${name}`);
+  syncActions();
+  syncMarkScheme();
+  for (const p of ["body", "q", "ms"]) part(p).scrollTop = 0;
+  // Focus the question so arrows / Space / PageDown scroll it; the window itself no longer scrolls.
+  if (entering) part("q").focus({ preventScroll: true });
+  document.title = `${name} · Past Paper Navigator`;
+}
+
+export function toggleMarkScheme() {
+  S.msOpen = !S.msOpen;
+  if (!S.msOpen && part("ms").contains(document.activeElement)) part("q").focus({ preventScroll: true });
+  syncMarkScheme();
+}
+
+// After D / S / R: only the three buttons and the sidebar counts change.
+export function updateReaderActions() {
+  syncActions();
+  renderSidebar();
+}
