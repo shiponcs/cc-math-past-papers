@@ -25,8 +25,9 @@ export function sanitizeFilters(raw, questions, subjects) {
   if (typeof raw.subject === "string" && subjects[raw.subject]) F.subject = raw.subject;
   if (STATUSES.includes(raw.status)) F.status = raw.status;
   if (SORTS.includes(raw.sort)) F.sort = raw.sort;
-  if (typeof raw.marksMin === "number") F.marksMin = raw.marksMin;
-  if (typeof raw.marksMax === "number") F.marksMax = raw.marksMax;
+  if (Number.isFinite(raw.marksMin)) F.marksMin = raw.marksMin;
+  if (Number.isFinite(raw.marksMax)) F.marksMax = raw.marksMax;
+  if (F.marksMin > F.marksMax) { const { marksMin, marksMax } = emptyFilters(); Object.assign(F, { marksMin, marksMax }); }
   if (typeof raw.q === "string") F.q = raw.q;
   return F;
 }

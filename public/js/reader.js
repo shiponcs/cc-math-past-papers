@@ -33,7 +33,7 @@ const SHELL = `
       <div class="pane-inner"><h2 class="pane-label">Mark scheme <span><kbd>M</kbd> to hide</span></h2><div class="paper" data-part="msImages"></div></div>
     </section>
   </div>
-  <footer class="reader-foot">${[hint(["J", "K"], "next/prev"), hint(["M"], "mark scheme"), hint(["D"], "done"), hint(["S"], "star"), hint(["Esc"], "back")].join('<span aria-hidden="true">·</span>')}</footer>`;
+  <footer class="reader-foot">${[hint(["J", "K", "←", "→"], "next/prev"), hint(["M"], "mark scheme"), hint(["D"], "done"), hint(["R"], "review"), hint(["S"], "star"), hint(["Esc"], "back")].join('<span aria-hidden="true">·</span>')}</footer>`;
 
 function syncActions() {
   const s = statusOf(S.progress, el.dataset.id), done = button("done");

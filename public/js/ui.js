@@ -25,14 +25,27 @@ export const icon = name =>
   `<svg class="icon icon-${name}" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name] ?? ""}</svg>`;
 
 /* ---------- Toast: one pill; a new message replaces the text and restarts the timer. ---------- */
-let toastTimer;
+const TOAST_MS = 1600, FADE_MS = 200; // FADE_MS: the .toast transition in styles.css
+let toastTimer; // whichever step is pending: re-announce, hide or clear
 
 export function toast(text) {
   const el = document.getElementById("toast");
-  el.textContent = text;
-  el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+  const show = () => {
+    el.style.minWidth = el.style.minHeight = "";
+    el.textContent = text;
+    el.classList.add("show");
+    toastTimer = setTimeout(() => {
+      el.classList.remove("show");
+      toastTimer = setTimeout(() => { el.textContent = ""; }, FADE_MS); // not before: the pill would collapse mid-fade
+    }, TOAST_MS);
+  };
+  if (el.textContent !== text) return show();
+  // A live region says nothing if its text doesn't change: empty it for a tick, holding the pill's size.
+  el.style.minWidth = `${el.offsetWidth}px`;
+  el.style.minHeight = `${el.offsetHeight}px`;
+  el.textContent = "";
+  toastTimer = setTimeout(show, 30);
 }
 
 // Applies a change with no button colour fade: the 120ms is for hovers, not for next/prev question or a theme swap.
