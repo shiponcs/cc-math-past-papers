@@ -5,6 +5,13 @@ Static web app (no build step) for browsing topical past-paper questions and mar
 ## Run
     python3 -m http.server 8000 -d public     # then open http://localhost:8000
 
+## Test
+    node --test tests/*.test.mjs
+
+## Keyboard shortcuts
+J/K move (also ↑/↓ in the list, ←/→ in the reader) · Enter open · M mark scheme · D done · S star · R review ·
+/ search · Esc back
+
 ## Add more papers
     python3 tools/ingest.py path/to/new-pastopic-file.pdf [more.pdf ...]
 
