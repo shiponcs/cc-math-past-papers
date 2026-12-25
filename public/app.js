@@ -9,7 +9,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 let progress = store.get("progress", {}); // id -> {status:'done'|'review', star:bool}
-let F = emptyFilters(); // restored from storage in init, once the data is loaded
+let F = { ...emptyFilters(), ...store.get("filters", {}) }; // sanitised in init, once the data is loaded
 let visible = [];
 
 const shortCode = q => q.id.split("-").slice(1).join(" ");
@@ -175,7 +175,7 @@ async function init() {
     return;
   }
   ALL = Object.values(DB.questions).map(q => ({ ...q, _h: haystack(q, topicName) }));
-  F = sanitizeFilters(store.get("filters", null), ALL, DB.subjects); // drops stale values (e.g. after data changes)
+  F = sanitizeFilters(F, ALL, DB.subjects); // drops stale values (e.g. after data changes)
   applyFilters(); renderFilters(); route();
 }
 init();
