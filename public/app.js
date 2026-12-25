@@ -1,7 +1,7 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
 import { emptyFilters, sanitizeFilters, haystack, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
 import { S, loadSaved, saveFilters, recompute, setProgress, topicName } from "./js/state.js";
-import { icon, toast, instantly, openPopover, closePopover, openSheet, closeSheet, isOverlayOpen } from "./js/ui.js";
+import { icon, toast, instantly, openPopover, closePopover, repositionPopover, openSheet, closeSheet, isOverlayOpen } from "./js/ui.js";
 import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select, filterPanel, renderFilterPanel, syncFilterPanel } from "./js/list.js";
 import { renderReader, focusQuestion, toggleMarkScheme, updateReaderActions } from "./js/reader.js";
 
@@ -15,6 +15,7 @@ const currentId = () => (location.hash.match(/^#\/q\/(.+)$/) || [])[1];
 
 function render() {
   renderSidebar(); renderToolbar(); renderRows(); renderPreview(); syncFilterPanel();
+  repositionPopover(); // the pills just re-rendered, which can move + Filter
 }
 
 // The filters changed: filter and sort again, save, render.

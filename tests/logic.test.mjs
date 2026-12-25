@@ -65,6 +65,16 @@ test("sanitizeFilters drops stale and legacy values", () => {
   assert.equal(L.sanitizeFilters({ sort: "zzz", status: "bogus" }, ALL, {}).status, "");
 });
 
+test("sanitizeFilters resets an inverted or wrong-typed marks range", () => {
+  const clean = raw => L.sanitizeFilters(raw, ALL, { "9709": {} });
+  assert.deepEqual(clean({ marksMin: 8, marksMax: 3 }), L.emptyFilters());
+  assert.deepEqual(clean({ marksMin: 100 }), L.emptyFilters());
+  assert.deepEqual(clean({ marksMin: 5, marksMax: 5 }), F({ marksMin: 5, marksMax: 5 }));
+  assert.deepEqual(clean({ marksMin: "8", marksMax: null }), L.emptyFilters());
+  assert.deepEqual(clean({ marksMin: NaN, marksMax: Infinity }), L.emptyFilters());
+  assert.deepEqual(clean({ years: "2024", topics: {}, subject: 9709, status: 1, sort: [], q: 5 }), L.emptyFilters());
+});
+
 test("toggleValue", () => {
   assert.deepEqual(L.toggleValue([1, 2], 2), [1]);
   assert.deepEqual(L.toggleValue([1], 3), [1, 3]);
