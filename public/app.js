@@ -1,9 +1,9 @@
 // Past Paper Navigator — data-driven: everything (filters, counts, topics) is derived from data/questions.json.
 import { emptyFilters, sanitizeFilters, haystack, readerPosition, toggleValue, keyIntent, moveSelection } from "./js/logic.js";
 import { S, loadSaved, saveFilters, recompute, setProgress, topicName } from "./js/state.js";
-import { icon, openPopover, closePopover, isOverlayOpen } from "./js/ui.js";
+import { icon, toast, instantly, openPopover, closePopover, isOverlayOpen } from "./js/ui.js";
 import { renderSidebar, renderToolbar, renderRows, renderRow, renderPreview, select, filterPanel, renderFilterPanel, syncFilterPanel } from "./js/list.js";
-import { renderReader, toggleMarkScheme, updateReaderActions } from "./js/reader.js";
+import { renderReader, focusQuestion, toggleMarkScheme, updateReaderActions } from "./js/reader.js";
 
 const $ = s => document.querySelector(s);
 
@@ -22,10 +22,15 @@ function refresh() {
   recompute(); saveFilters(); render();
 }
 
-// D / S / R and the preview buttons: each toggles off when already set.
+// Toast copy per intent: [turned off, turned on].
+const TOASTS = { done: ["Marked to do", "Marked done"], review: ["Removed from review", "Added to review"], star: ["Unstarred", "Starred"] };
+
+// Every progress change (D / S / R keys, preview and reader buttons) comes through here: each toggles off when set.
 function toggle(id, intent) {
   const s = S.progress[id] ?? {};
-  setProgress(id, intent === "star" ? { star: !s.star } : { status: s.status === intent ? "" : intent });
+  const on = intent === "star" ? !s.star : s.status !== intent;
+  setProgress(id, intent === "star" ? { star: on } : { status: on ? intent : "" });
+  toast(TOASTS[intent][Number(on)]);
 }
 
 // On the list only counts, that row and the preview change; the row stays put until the filters next change.
@@ -46,6 +51,8 @@ function readerIntent(intent) {
 $("#reader").addEventListener("click", e => {
   const action = e.target.closest("[data-action]")?.dataset.action;
   if (action) readerIntent(action);
+  // After a mouse click, hand focus back so arrows / Space scroll. Keyboard activation (detail 0) keeps its focus.
+  if (e.detail && e.target.closest(".reader-bar button")) focusQuestion();
 });
 
 /* ---------- Routing ---------- */
@@ -164,7 +171,7 @@ $("#themeToggle").addEventListener("click", () => {
   const dark = matchMedia("(prefers-color-scheme: dark)").matches;
   const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
   const t = cur === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = t;
+  instantly(() => { document.documentElement.dataset.theme = t; });
   try { localStorage.setItem("theme", t); } catch {}
 });
 

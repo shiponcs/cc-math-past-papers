@@ -2,7 +2,7 @@
 // moving between questions, so content swaps instantly, focused buttons survive and the CSS entry fade runs once.
 import { code, label, readerPosition, statusOf } from "./logic.js";
 import { S } from "./state.js";
-import { icon, esc } from "./ui.js";
+import { icon, esc, instantly } from "./ui.js";
 import { renderSidebar } from "./list.js";
 
 const el = document.getElementById("reader");
@@ -49,6 +49,9 @@ function syncMarkScheme() {
   button("toggleMs").setAttribute("aria-expanded", S.msOpen);
 }
 
+// The window itself does not scroll here: arrows / Space / PageDown need focus in (or on) the question pane.
+export const focusQuestion = () => part("q").focus({ preventScroll: true });
+
 export function renderReader(id) {
   const q = S.all.find(x => x.id === id);
   if (!q) { location.replace("#/"); return; } // replace: Back must not loop to the bad URL
@@ -68,17 +71,17 @@ export function renderReader(id) {
   const images = (list, alt) => list.map(i => `<img src="data/${esc(i)}" alt="${esc(alt)}">`).join("");
   part("qImages").innerHTML = images(q.images.q, `Question ${q.question}, ${name}`);
   part("msImages").innerHTML = images(q.images.ms, `Mark scheme, ${name}`);
-  syncActions();
+  instantly(syncActions);
   syncMarkScheme();
   for (const p of ["body", "q", "ms"]) part(p).scrollTop = 0;
-  // Focus the question so arrows / Space / PageDown scroll it; the window itself no longer scrolls.
-  if (entering) part("q").focus({ preventScroll: true });
+  // A focused prev/next that just became disabled would otherwise drop focus to <body>.
+  if (entering || document.activeElement.matches(":disabled")) focusQuestion();
   document.title = `${name} · Past Paper Navigator`;
 }
 
 export function toggleMarkScheme() {
   S.msOpen = !S.msOpen;
-  if (!S.msOpen && part("ms").contains(document.activeElement)) part("q").focus({ preventScroll: true });
+  if (!S.msOpen && part("ms").contains(document.activeElement)) focusQuestion();
   syncMarkScheme();
   if (S.msOpen && stacked.matches) revealMarkScheme();
 }

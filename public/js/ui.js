@@ -1,4 +1,5 @@
-// Small UI helpers shared by the views: HTML escaping, inline SVG icons (16px, stroke = currentColor) and the popover.
+// Small UI helpers shared by the views: HTML escaping, inline SVG icons (16px, stroke = currentColor), the toast and
+// the popover.
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const PATHS = {
@@ -22,6 +23,26 @@ const PATHS = {
 export const icon = name =>
   `<svg class="icon icon-${name}" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name] ?? ""}</svg>`;
 
+/* ---------- Toast: one pill; a new message replaces the text and restarts the timer. ---------- */
+let toastTimer;
+
+export function toast(text) {
+  const el = document.getElementById("toast");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+// Applies a change with no button colour fade: the 120ms is for hovers, not for next/prev question or a theme swap.
+export function instantly(change) {
+  const root = document.documentElement;
+  root.classList.add("instant");
+  change();
+  void root.offsetWidth; // recalculate styles while the fade is off
+  root.classList.remove("instant");
+}
+
 /* ---------- Popover: the panel's CSS transitions on .open; this only places it and manages focus. ---------- */
 let pop = null; // { trigger, panel, listeners } while open
 
@@ -44,7 +65,8 @@ export function openPopover(trigger, panel) {
   // Outside clicks and tabbing away close it, leaving focus wherever the user went.
   const outside = el => el && !panel.contains(el) && !trigger.contains(el);
   document.addEventListener("pointerdown", e => { if (outside(e.target)) closePopover({ restoreFocus: false }); }, { capture: true, signal });
-  panel.addEventListener("focusout", e => { if (outside(e.relatedTarget)) closePopover({ restoreFocus: false }); }, { signal });
+  const leave = e => { if (outside(e.relatedTarget)) closePopover({ restoreFocus: false }); };
+  for (const el of [panel, trigger]) el.addEventListener("focusout", leave, { signal });
   addEventListener("resize", () => place(pop), { signal });
   panel.scrollTop = 0;
   (panel.querySelector("input, button") ?? panel).focus({ preventScroll: true });
