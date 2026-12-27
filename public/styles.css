@@ -275,6 +275,7 @@ kbd {
 }
 .group-count { font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .row {
+  position: relative; /* anchors its .sr status text: placed against the page, it stretched the page below the list */
   display: flex; align-items: center; gap: 12px;
   height: 38px; padding: 0 16px;
   border-bottom: 1px solid var(--hairline);
