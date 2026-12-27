@@ -6,24 +6,50 @@
 <title>Past Paper Navigator</title>
 <meta name="description" content="Browse topical past paper questions and mark schemes.">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="topbar">
-  <button class="icon-btn only-mobile" id="filterToggle" aria-label="Open filters">☰</button>
-  <a class="brand" href="#/"><span class="logo">∑</span><span>Past Paper Navigator</span></a>
-  <label class="search"><span class="sr">Search</span>
-    <input id="search" type="search" placeholder="Search  e.g. s24 qp22, 2023, polynomial…  ( / )" autocomplete="off">
-  </label>
-  <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
-</header>
-<div class="layout">
-  <aside class="filters" id="filters" aria-label="Filters"></aside>
-  <div class="scrim" id="scrim"></div>
-  <main id="main" tabindex="-1"></main>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navigation">
+    <button type="button" class="grab" data-grab aria-label="Close menu"></button>
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">∑</span><span>Past Papers</span></a>
+    <div class="sidebar-body" id="sidebarBody"></div>
+    <div class="sheet-extras" id="sheetExtras"><div class="sec">Sort</div></div>
+    <div class="sidebar-foot">
+      <button type="button" class="nav" id="themeToggle">
+        <span class="dark-only" data-icon="sun"></span><span class="light-only" data-icon="moon"></span>
+        <span class="nav-label"><span class="dark-only">Light mode</span><span class="light-only">Dark mode</span></span>
+      </button>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <header class="toolbar" id="toolbar">
+      <button type="button" class="btn icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+      <h1 class="view-title"><span id="viewTitle">All questions</span><span class="view-count" id="viewCount"></span></h1>
+      <button type="button" class="btn btn-filter" id="addFilter"><span data-icon="plus"></span>Filter</button>
+      <div class="pills" id="pills" role="group" aria-label="Active filters"></div>
+      <select class="sort" id="sort" aria-label="Sort">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="marks">Marks ↑</option>
+        <option value="marksDesc">Marks ↓</option>
+      </select>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+    </header>
+    <div class="rows" id="rows" role="listbox" aria-label="Questions"></div>
+    <aside class="preview" id="preview" aria-label="Preview"></aside>
+  </main>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<section class="reader" id="reader" hidden></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
