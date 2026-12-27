@@ -69,11 +69,6 @@ function place({ trigger, panel }) {
   Object.assign(panel.style, { left: `${left}px`, top: `${top}px`, maxHeight: `${innerHeight - top - 8}px`, transformOrigin: `${t.left - left}px ${t.top - top}px` });
 }
 
-// The trigger moves when the toolbar re-renders around it (filter pills); the open panel follows, without animating.
-export function repositionPopover() {
-  if (pop) place(pop);
-}
-
 export function openPopover(trigger, panel) {
   closePopover();
   const listeners = new AbortController(), { signal } = listeners;

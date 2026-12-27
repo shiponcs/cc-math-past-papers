@@ -188,13 +188,13 @@ kbd {
 /* ---------- Toolbar ---------- */
 .toolbar {
   grid-column: 1 / -1;
-  display: flex; align-items: center; gap: 8px;
-  padding: 0 16px;
+  display: flex; align-items: flex-start; gap: 8px; /* top, not centre: wrapped pills grow down without moving + Filter */
+  padding: 8px 16px 7px; /* + the 1px border = 44px */
   border-bottom: 1px solid var(--border);
 }
-.view-title { margin: 0; font-size: 13px; font-weight: 500; white-space: nowrap; }
-.view-count { margin-left: 8px; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 9px 0; }
+.view-title { margin: 4px 0 0; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.view-count { display: inline-block; min-width: 3ch; margin-left: 8px; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; } /* 3ch: up to 166, so + Filter never moves while the popover is open */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 2px 0; }
 .pills:empty { display: none; }
 .pill {
   flex: none; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 7px 0 10px;
@@ -428,7 +428,8 @@ kbd {
   .sheet-extras .opt, .sheet-extras .range { height: 36px; }
 
   .main { grid-template-rows: minmax(52px, auto) minmax(0, 1fr); }
-  .toolbar { flex-wrap: wrap; align-content: center; padding: 0 12px; }
+  .toolbar { flex-wrap: wrap; align-content: center; align-items: center; padding: 0 12px; }
+  .view-title { margin: 0; }
   .menu-btn { display: inline-flex; flex: none; width: 36px; height: 36px; }
   .btn-filter, .search kbd { display: none; }
   .search { flex: 1 1 0; min-width: 0; height: 36px; }
